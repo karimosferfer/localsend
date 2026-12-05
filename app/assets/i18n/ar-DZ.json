@@ -1,0 +1,593 @@
+{
+  "appName": "Barq",
+  "general": {
+    "accept": "اقبل",
+    "accepted": "مقبول",
+    "add": "زيد",
+    "advanced": "متقدم",
+    "cancel": "ألغي",
+    "close": "أغلق",
+    "confirm": "أكّد",
+    "continueStr": "كمّل",
+    "copy": "انسخ",
+    "copiedToClipboard": "تّنسخ للحافظة",
+    "decline": "ارفض",
+    "done": "خلاص",
+    "delete": "احذف",
+    "edit": "بدّل",
+    "error": "خطأ",
+    "example": "مثال",
+    "files": "ملفات",
+    "finished": "كمل",
+    "hide": "خبّي",
+    "off": "طافي",
+    "offline": "بلا إنترنت",
+    "on": "شاعل",
+    "online": "متصل",
+    "open": "افتح",
+    "queue": "في الانتظار",
+    "quickSave": "حفظ سريع",
+    "quickSaveFromFavorites": "حفظ سريع لـ \"المفضلة\"",
+    "renamed": "تبدّل الاسم",
+    "reset": "رجّع كما كان",
+    "restart": "عاود شغّل",
+    "settings": "الإعدادات",
+    "skipped": "تّجاوز",
+    "start": "ابدأ",
+    "stop": "احبس",
+    "save": "سجّل",
+    "unchanged": "ما تبدّلش",
+    "unknown": "مجهول",
+    "noItemInClipboard": "ما كاين والو في الحافظة."
+  },
+  "receiveTab": {
+    "title": "استقبل",
+    "infoBox": {
+      "ip": "IP:",
+      "port": "المنفذ (Port):",
+      "alias": "اسم الجهاز:"
+    },
+    "quickSave": {
+      "off": "@:general.off",
+      "favorites": "المفضلة",
+      "on": "@:general.on"
+    },
+    "link": "استقبل عن طريق رابط"
+  },
+  "sendTab": {
+    "title": "ابعث",
+    "selection": {
+      "title": "واش اخترت",
+      "files": "ملفات: {files}",
+      "size": "الحجم: {size}"
+    },
+    "picker": {
+      "file": "ملف",
+      "folder": "دوسي",
+      "media": "صور وفيديو",
+      "text": "نص",
+      "app": "تطبيق",
+      "clipboard": "لصّق"
+    },
+    "shareIntentInfo": "تقدر ثاني تستعمل خاصية \"مشاركة\" (Share) في تيليفونك باش تخير الملفات أسهل.",
+    "nearbyDevices": "الأجهزة اللي قراب ليك",
+    "thisDevice": "هذا الجهاز",
+    "scan": "حوّس على الأجهزة",
+    "manualSending": "بعث يدوي",
+    "sendMode": "طريقة البعث",
+    "sendModes": {
+      "single": "واحد برك",
+      "multiple": "بزاف أجهزة",
+      "link": "بارطاجي بليان (رابط)"
+    },
+    "sendModeHelp": "شرح",
+    "help": "تأكد بلي الجهاز الآخر راهو مكونيكتي على نفس شبكة Wi-Fi.",
+    "placeItems": "حط الملفات اللي تحب تبعثهم."
+  },
+  "settingsTab": {
+    "title": "الإعدادات",
+    "general": {
+      "title": "عام",
+      "brightness": "المظهر",
+      "brightnessOptions": {
+        "system": "تاع النظام",
+        "dark": "مظلم",
+        "light": "فاتح"
+      },
+      "color": "اللون",
+      "colorOptions": {
+        "system": "تاع النظام",
+        "oled": "OLED",
+        "custom": "مخصص"
+      },
+      "language": "اللغة",
+      "languageOptions": {
+        "system": "تاع النظام"
+      },
+      "saveWindowPlacement": "احفظ بلاصة النافذة بعد الغلق",
+      "saveWindowPlacementWindows": "احفظ بلاصة النافذة بعد الخروج",
+      "alwaysOnTop": "ديما من الفوق",
+      "alwaysOnTopUnavailable": "ما يمشيش في Wayland",
+      "minimizeToTray": "هبطو لشريط المهام كي تغلق",
+      "launchAtStartup": "يخدم وحدو كي تشعل الجهاز",
+      "launchMinimized": "تشغيل تلقائي: يبدأ مخبي",
+      "showInContextMenu": "بيّن Barq في قائمة اليمين",
+      "softwareRendering": "عرض برمجي (Software rendering)",
+      "softwareRenderingDescription": "استعملو إذا النافذة بقات بيضاء ولا فيها تقطيع ولا تغلق كي تشعل. يمشي بعد ما تعاود تشغّلو.",
+      "animations": "الحركات"
+    },
+    "receive": {
+      "title": "الاستقبال",
+      "quickSave": "@:general.quickSave",
+      "quickSaveFromFavorites": "@:general.quickSaveFromFavorites",
+      "requirePin": "@:webSharePage.requirePin",
+      "autoFinish": "يكمل وحدو",
+      "destination": "سجّل في دوسي",
+      "downloads": "(التحميلات)",
+      "saveToGallery": "سجّل الصور والفيديو في المعرض",
+      "saveToHistory": "سجّل في السجل",
+      "verifyChecksums": "تأكد من سلامة الملفات كي تستقبلهم"
+    },
+    "send": {
+      "title": "البعث",
+      "shareViaLinkAutoAccept": "اقبل الطلبات وحدو في وضع \"بارطاجي بليان\"",
+      "createChecksums": "دير بصمة تحقق كي تبعث الملفات"
+    },
+    "network": {
+      "title": "الشبكة",
+      "needRestart": "عاود شغّل السيرفر باش يطبقو الإعدادات!",
+      "server": "السيرفر",
+      "alias": "اسم الجهاز",
+      "deviceType": "نوع الجهاز",
+      "deviceModel": "موديل الجهاز",
+      "port": "المنفذ (Port)",
+      "network": "الشبكة",
+      "networkOptions": {
+        "all": "الكل",
+        "filtered": "مفلتر"
+      },
+      "discoveryTimeout": "مهلة البحث عن الأجهزة",
+      "useSystemName": "استعمل اسم الجهاز",
+      "generateRandomAlias": "ولّد اسم عشوائي",
+      "portWarning": "يقدروا الأجهزة الأخرى ما يلقاوكش خاطر راك مستعمل منفذ مخصص. (الافتراضي: {defaultPort})",
+      "encryption": "التشفير",
+      "multicastGroup": "عنوان Multicast",
+      "multicastGroupWarning": "يقدروا الأجهزة الأخرى ما يلقاوكش خاطر راك مستعمل عنوان multicast مخصص. (الافتراضي: {defaultMulticast})"
+    },
+    "other": {
+      "title": "أمور أخرى",
+      "support": "ادعم Barq",
+      "donate": "تبرّع",
+      "privacyPolicy": "سياسة الخصوصية",
+      "termsOfUse": "شروط الاستعمال"
+    },
+    "advancedSettings": "إعدادات متقدمة"
+  },
+  "troubleshootPage": {
+    "title": "حل المشاكل",
+    "subTitle": "التطبيق ما يمشيش كيما يلزم؟ هنا تلقى حلول شائعة للمشاكل.",
+    "solution": "الحل:",
+    "fixButton": "صلحو وحدو",
+    "firewall": {
+      "symptom": "هذا الجهاز يقدر يبعث ملفات لأجهزة أخرى بصح الأجهزة الأخرى ما تقدرش تبعثلو.",
+      "solution": "غالباً المشكل من الجدار الناري (Firewall). تقدر تحلو بلي تسمح بالاتصالات الداخلة (UDP و TCP) في المنفذ {port}.",
+      "openFirewall": "افتح الجدار الناري"
+    },
+    "noDiscovery": {
+      "symptom": "هذا الجهاز ما يلقاش الأجهزة الأخرى.",
+      "solution": "تأكد بلي كامل الأجهزة راهم في نفس شبكة Wi-Fi وعندهم نفس الإعدادات (المنفذ، عنوان multicast، التشفير). تقدر تجرب تكتب عنوان IP تاع الجهاز المستهدف بيدك. إذا مشات، زيدو للمفضلة باش يلقاه وحدو من بعد."
+    },
+    "noConnection": {
+      "symptom": "زوج أجهزة ما يلقاوش بعضاهم وما يقدروش يبارطاجيو الملفات.",
+      "solution": "المشكل كاين في زوج جوايه؟ إذا إيه، لازم تتأكد بلي راهم في نفس شبكة Wi-Fi وعندهم نفس الإعدادات (المنفذ، عنوان multicast، التشفير). يقدر يكون الريزو ما يخليش الأجهزة تهضر مع بعضها بسبب عزل نقطة الوصول (AP Isolation). في هاذي الحالة لازم تنحيه من الروتور."
+    }
+  },
+  "networkInterfacesPage": {
+    "title": "واجهات الشبكة",
+    "info": "بالافتراضي، Barq يستعمل كامل واجهات الشبكة المتوفرة. تقدر تنحي الشبكات اللي ماكش حابها من هنا. لازم تعاود تشغّل السيرفر باش يطبقو التغييرات.",
+    "preview": "معاينة",
+    "whitelist": "القائمة البيضاء",
+    "blacklist": "القائمة السوداء"
+  },
+  "receiveHistoryPage": {
+    "title": "السجل",
+    "openFolder": "افتح الدوسي",
+    "deleteHistory": "احذف السجل",
+    "empty": "السجل فارغ.",
+    "entryActions": {
+      "open": "افتح الملف",
+      "showInFolder": "بيّنو في الدوسي",
+      "info": "معلومات",
+      "deleteFromHistory": "احذف من السجل"
+    }
+  },
+  "apkPickerPage": {
+    "title": "التطبيقات (APK)",
+    "excludeSystemApps": "نحّي تطبيقات النظام",
+    "excludeAppsWithoutLaunchIntent": "نحّي التطبيقات اللي ما تفتحش مباشرة",
+    "apps": "{n} تطبيقات"
+  },
+  "selectedFilesPage": {
+    "deleteAll": "احذف الكل"
+  },
+  "deviceDetailsPage": {
+    "title": "تفاصيل الجهاز",
+    "favorite": "مفضل",
+    "verify": "تحقّق",
+    "info": {
+      "name": "الاسم",
+      "version": "الإصدار",
+      "protocol": "البروتوكول v{version}"
+    },
+    "channels": {
+      "title": "القنوات",
+      "you": "نتا",
+      "outgoing": "خارج",
+      "incoming": "داخل",
+      "works": "يمشي",
+      "notTested": "ما تّجربش",
+      "failed": "فشل",
+      "notSeen": "ما تّشافش"
+    },
+    "logs": {
+      "title": "السجلات (Logs)",
+      "empty": "ما كاين حتى سجل.",
+      "outbound": "وصل عبر {protocol} ({host})",
+      "outboundFailed": "ما قدرش يوصل عبر {protocol} ({host}): {error}",
+      "inbound": "وصلنا عبر {protocol} ({host})",
+      "multicastInbound": "سمعنا إعلان ({host})"
+    }
+  },
+  "verifyPage": {
+    "title": "تحقّق",
+    "icons": "الأيقونات",
+    "text": "النص",
+    "question": "راهو يبان كيف كيف في الجهاز الآخر؟"
+  },
+  "receivePage": {
+    "subTitle": {
+      "one": "حاب يبعثلك ملف",
+      "other": "حاب يبعثلك {n} ملفات"
+    },
+    "subTitleMessage": "بعثلك ميساج:",
+    "subTitleLink": "بعثلك ليان (رابط):",
+    "canceled": "اللي بعث ألغى الطلب."
+  },
+  "receiveOptionsPage": {
+    "title": "خيارات",
+    "destination": "@:settingsTab.receive.destination",
+    "appDirectory": "(دوسي Barq)",
+    "saveToGallery": "@:settingsTab.receive.saveToGallery",
+    "saveToGalleryOff": "تّطفى وحدو خاطر كاين دواسا (مجلدات)."
+  },
+  "sendPage": {
+    "calculatingChecksum": "راهو يحسب بصمة التحقق ({curr} / {n})",
+    "waiting": "راهو يتسنى في الجواب…",
+    "rejected": "اللي استقبل رفض الطلب.",
+    "tooManyAttempts": "@:web.tooManyAttempts",
+    "busy": "اللي استقبل راهو مشغول بطلب واحد آخر."
+  },
+  "progressPage": {
+    "titleSending": "راهو يبعث في الملفات",
+    "titleReceiving": "راهو يستقبل في الملفات",
+    "savedToGallery": "تّسجل في الصور",
+    "total": {
+      "title": {
+        "sending": "التقدم الكلي ({time})",
+        "finishedError": "كمل بصح كاين خطأ",
+        "canceledSender": "ألغاه اللي بعث",
+        "canceledReceiver": "ألغاه اللي استقبل"
+      },
+      "count": "الملفات: {curr} / {n}",
+      "size": "الحجم: {curr} / {n}",
+      "speed": "السرعة: {speed}/s"
+    },
+    "remainingTime": {
+      "minutesUnit(plural, param=m)": {
+        "other": "{m}د"
+      },
+      "hoursUnit(plural, param=h)": {
+        "other": "{h}سا"
+      },
+      "minutes": "{m}:{ss}",
+      "hours": "@:.hoursUnit @:.minutesUnit"
+    }
+  },
+  "webSharePage": {
+    "title": "بارطاجي بليان (رابط)",
+    "loading": "راهو يشعل في السيرفر…",
+    "stopping": "راهو يطفي في السيرفر…",
+    "error": "صرى خطأ كي كنا نشعلو في السيرفر.",
+    "openLink": {
+      "one": "افتح هذا الليان في المتصفح:",
+      "other": "افتح واحد من هاذو الليانات في المتصفح:"
+    },
+    "requests": "الطلبات",
+    "noRequests": "ما كاين حتى طلب درك.",
+    "encryption": "@:settingsTab.network.encryption",
+    "autoAccept": "اقبل الطلبات وحدو",
+    "requirePin": "لازم كود PIN",
+    "pinHint": "كود PIN هو \"{pin}\"",
+    "encryptionHint": "Barq يستعمل شهادة ذاتية التوقيع. لازم تقبلها في المتصفح تاعك.",
+    "pendingRequests": "طلبات في الانتظار: {n}"
+  },
+  "webReceivePage": {
+    "title": "استقبل عن طريق رابط"
+  },
+  "aboutPage": {
+    "title": "حول Barq",
+    "description": [
+      "Barq تطبيق مجاني ومفتوح المصدر يخليك تبارطاجي الملفات والميساجات بأمان مع الأجهزة اللي قراب ليك في الشبكة المحلية بلا ما تحتاج إنترنت.",
+      "التطبيق متوفر على Android و iOS و macOS و Windows و Linux. تلقى كامل روابط التحميل في الموقع الرسمي."
+    ],
+    "author": "المطور الأساسي",
+    "contributors": "المساهمون",
+    "packagers": "محزمو التطبيق",
+    "translators": "المترجمون"
+  },
+  "donationPage": {
+    "title": "تبرّع",
+    "info": "Barq مجاني، مفتوح المصدر، وما فيهش إعلانات. إذا عجبك التطبيق، تقدر تدعم التطوير بتبرّع.",
+    "donate": "تبرّع بـ {amount}",
+    "thanks": "يعطيك الصحة بزاف!",
+    "restore": "استرجاع الشراء"
+  },
+  "changelogPage": {
+    "title": "سجل التغييرات"
+  },
+  "whatsNewPage": {
+    "title": "واش كاين جديد في {version}",
+    "changes(interface=WhatsNewStrings)": {
+      "v1_18_0": {
+        "changes": [
+          "التشفير ما عادش يبطّأ النقل. عاودنا شعلناه في هذا الجهاز إذا كنت طفيتيه من قبل.",
+          "طلبات الأجهزة اللي في المفضلة راهي تتقبل وحدها. هذا الخيار شاعل بالافتراضي وتقدر تطفيه من الإعدادات.",
+          "في أندرويد، النقل يكمل حتى والتطبيق في الخلفية ولا الشاشة طافية. في iOS، لازم التطبيق يبقى مفتوح قدامك."
+        ]
+      }
+    }
+  },
+  "aliasGenerator(ignoreMissing, ignoreGpt)": {
+    "adjectives": [
+      "شباب",
+      "هايل",
+      "كبير",
+      "باين",
+      "نقي",
+      "ذكي",
+      "كول",
+      "ظريف",
+      "حيلي",
+      "عازم",
+      "نشيط",
+      "فعال",
+      "رائع",
+      "سريع",
+      "مليح",
+      "طازج",
+      "مليح بزاف",
+      "زين",
+      "عظيم",
+      "وسيم",
+      "حار",
+      "طيب",
+      "حنين",
+      "غامض",
+      "مرتب",
+      "مليح",
+      "صبور",
+      "شباب بزاف",
+      "قوي",
+      "غني",
+      "سري",
+      "ذكي",
+      "متين",
+      "خاص",
+      "استراتيجي",
+      "صحيح",
+      "منظم",
+      "عاقل"
+    ],
+    "fruits": [
+      "تفاحة",
+      "أفوكا",
+      "بنانة",
+      "توت أسود",
+      "توت أزرق",
+      "بروكلي",
+      "زرودية",
+      "كرز",
+      "نوات كوكو",
+      "عنب",
+      "قارص",
+      "خس",
+      "مانغو",
+      "بطيخ",
+      "فطر",
+      "بصلة",
+      "تشينة",
+      "بابايا",
+      "خوخ",
+      "إجاص",
+      "أناناس",
+      "بطاطا",
+      "كبوية",
+      "توت أحمر",
+      "فريز",
+      "طوماطيش"
+    ],
+    "combination": "{fruit} {adjective}",
+    "@info": "Different locales may have different words, it may not match 1:1",
+    "@combination": "In some languages, the adjective must be last."
+  },
+  "dialogs": {
+    "addFile": {
+      "title": "زيد للاختيار",
+      "content": "واش تحب تزيد؟"
+    },
+    "openFile": {
+      "title": "افتح الملف",
+      "content": "تحب تفتح الملف اللي استقبلتيه؟"
+    },
+    "addressInput": {
+      "title": "اكتب العنوان",
+      "hashtag": "هاشتاغ",
+      "ip": "عنوان IP",
+      "recentlyUsed": "مستعمل مؤخراً:"
+    },
+    "cancelSession": {
+      "title": "ألغي نقل الملفات",
+      "content": "بصح راك حاب تلغي نقل الملفات؟"
+    },
+    "cannotOpenFile": {
+      "title": "ما قدرناش نفتحو الملف",
+      "content": "ما قدرناش نفتحو \"{file}\". يقدر يكون تّحرك، تبدّل اسمو ولا تّحذف؟"
+    },
+    "encryptionDisabledNotice": {
+      "title": "التشفير طافي",
+      "content": "الاتصال راهو يمشي ببروتوكول HTTP غير مشفر. باش تستعمل HTTPS، عاود شعل التشفير."
+    },
+    "errorDialog": {
+      "title": "@:general.error"
+    },
+    "favoriteDialog": {
+      "title": "المفضلة",
+      "noFavorites": "ما كاين حتى جهاز في المفضلة درك.",
+      "addFavorite": "زيد"
+    },
+    "favoriteDeleteDialog": {
+      "title": "نحّي من المفضلة",
+      "content": "بصح راك حاب تنحّي \"{name}\" من المفضلة؟"
+    },
+    "favoriteEditDialog": {
+      "titleAdd": "زيد للمفضلة",
+      "titleEdit": "الإعدادات",
+      "name": "اسم الجهاز",
+      "auto": "(أوتو)",
+      "ip": "عنوان IP",
+      "port": "المنفذ (Port)",
+      "invalidPort": "اكتب عدد صحيح بين 1 و 65535."
+    },
+    "fileInfo": {
+      "title": "معلومات الملف",
+      "fileName": "اسم الملف:",
+      "path": "المسار:",
+      "size": "الحجم:",
+      "sender": "اللي بعث:",
+      "time": "الوقت:"
+    },
+    "fileNameInput": {
+      "title": "اكتب اسم الملف",
+      "original": "الأصلي: {original}"
+    },
+    "historyClearDialog": {
+      "title": "مسح السجل",
+      "content": "بصح راك حاب تحذف كامل السجل؟"
+    },
+    "localNetworkUnauthorized": {
+      "title": "@:dialogs.noPermission.title",
+      "description": "Barq ما يقدرش يلقى الأجهزة الأخرى بلا ما تعطيه صلاحية فحص الشبكة المحلية. من فضلك اعطيه الصلاحية في الإعدادات.",
+      "gotoSettings": "الإعدادات"
+    },
+    "messageInput": {
+      "title": "اكتب ميساج",
+      "multiline": "عدة أسطر"
+    },
+    "noFiles": {
+      "title": "ما خترت حتى ملف",
+      "content": "خير ملف واحد على الأقل."
+    },
+    "noPermission": {
+      "title": "ما كانش صلاحية",
+      "content": "ما عطيتش الصلاحيات اللازمة. اعطيهم في الإعدادات."
+    },
+    "notAvailableOnPlatform": {
+      "title": "غير متوفر",
+      "content": "هاذي الميزة كاينة غير في:"
+    },
+    "qr": {
+      "title": "QR Code"
+    },
+    "quickActions": {
+      "title": "إجراءات سريعة",
+      "counter": "عدّاد",
+      "prefix": "بادئة",
+      "padZero": "زيد أصفار في الأول",
+      "sortBeforeCount": "رتّب أبجدياً قبل الترقيم (A-Z)",
+      "random": "عشوائي"
+    },
+    "quickSaveNotice": {
+      "title": "@:general.quickSave",
+      "content": "طلبات الملفات راهي تتقبل وحدها درك. رد بالك بلي أي واحد في الشبكة المحلية يقدر يبعثلك ملفات."
+    },
+    "quickSaveFromFavoritesNotice": {
+      "title": "@:general.quickSaveFromFavorites",
+      "content": [
+        "طلبات الملفات راهي تتقبل وحدها من الأجهزة اللي في قائمة المفضلة تاعك."
+      ]
+    },
+    "pin": {
+      "title": "اكتب كود PIN"
+    },
+    "sendModeHelp": {
+      "title": "طرق البعث",
+      "single": "يبعث الملفات لجهاز واحد برك. الاختيار يتنحى كي يكمل نقل الملفات.",
+      "multiple": "يبعث الملفات لعدة أجهزة. الاختيار يبقى بعد ما يكمل نقل الملفات.",
+      "link": "اللي ما عندوش تطبيق Barq يقدر يتيليشارجي الملفات اللي خيرتهم غير كي يفتح الليان في المتصفح."
+    },
+    "zoom": {
+      "title": "URL"
+    }
+  },
+  "sanitization": {
+    "empty": "اسم الملف ما لازمش يكون فارغ",
+    "invalid": "اسم الملف فيه رموز غير مسموحة"
+  },
+  "tray": {
+    "open": "@:general.open",
+    "close": "اخرج من Barq",
+    "closeWindows": "اخرج",
+    "@info": "Apple Guidelines are very strict about the \"close\" wording."
+  },
+  "web": {
+    "waiting": "@:sendPage.waiting",
+    "enterPin": "اكتب كود PIN",
+    "invalidPin": "كود PIN غالط",
+    "tooManyAttempts": "بزاف محاولات",
+    "rejected": "مرفوض",
+    "files": "ملفات",
+    "fileName": "اسم الملف",
+    "size": "الحجم"
+  },
+  "assetPicker": {
+    "confirm": "أكّد",
+    "cancel": "ألغي",
+    "edit": "بدّل",
+    "gifIndicator": "GIF",
+    "loadFailed": "فشل التحميل",
+    "original": "الأصلي",
+    "preview": "معاينة",
+    "select": "اختر",
+    "emptyList": "القائمة فارغة",
+    "unSupportedAssetType": "نوع الملف غير مدعوم.",
+    "unableToAccessAll": "ما قدرناش نوصلو لكامل ملفات الجهاز",
+    "viewingLimitedAssetsTip": "راك تشوف غير الملفات والألبومات اللي يقدر التطبيق يوصللها.",
+    "changeAccessibleLimitedAssets": "كليكي باش تحدّث الملفات المتاحة",
+    "accessAllTip": "التطبيق يقدر يوصل غير لبعض ملفات الجهاز. روح لإعدادات النظام وسمحلو يوصل لكامل الصور والفيديو في الجهاز.",
+    "goToSystemSettings": "روح لإعدادات النظام",
+    "accessLimitedAssets": "كمّل بصلاحيات محدودة",
+    "accessiblePathName": "الملفات المتاحة",
+    "sTypeAudioLabel": "صوت",
+    "sTypeImageLabel": "صورة",
+    "sTypeVideoLabel": "فيديو",
+    "sTypeOtherLabel": "وسائط أخرى",
+    "sActionPlayHint": "شغّل",
+    "sActionPreviewHint": "معاينة",
+    "sActionSelectHint": "اختر",
+    "sActionSwitchPathLabel": "بدّل المسار",
+    "sActionUseCameraHint": "استعمل الكاميرا",
+    "sNameDurationLabel": "المدة",
+    "sUnitAssetCountLabel": "العدد",
+    "@info": "Translations for the Media selection tool for Android and iPhone"
+  }
+}

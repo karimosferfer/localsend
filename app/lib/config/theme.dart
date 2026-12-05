@@ -10,6 +10,34 @@ import 'package:yaru/yaru.dart' as yaru;
 
 final _borderRadius = BorderRadius.circular(5);
 
+/// The Barq app font: covers Arabic (including Algerian Darija), Latin text and digits.
+const _barqFontFamily = 'Cairo';
+
+/// System CJK font of the current platform.
+///
+/// Cairo has no CJK glyphs, so Japanese, Korean and Chinese text still renders
+/// with the platform fonts (https://github.com/localsend/localsend/issues/52).
+String? _barqCjkFontFamily() {
+  if (checkPlatform([TargetPlatform.windows])) {
+    return switch (LocaleSettings.currentLocale) {
+      AppLocale.ja => 'Yu Gothic UI',
+      AppLocale.ko => 'Malgun Gothic',
+      AppLocale.zhCn => 'Microsoft YaHei UI',
+      AppLocale.zhHk || AppLocale.zhTw => 'Microsoft JhengHei UI',
+      _ => null,
+    };
+  } else if (checkPlatform([TargetPlatform.linux])) {
+    return switch (LocaleSettings.currentLocale) {
+      AppLocale.ja => 'Noto Sans CJK JP',
+      AppLocale.ko => 'Noto Sans CJK KR',
+      AppLocale.zhCn => 'Noto Sans CJK SC',
+      AppLocale.zhHk || AppLocale.zhTw => 'Noto Sans CJK TC',
+      _ => null,
+    };
+  }
+  return null;
+}
+
 ThemeData getTheme(ColorMode colorMode, Color customColor, Brightness brightness, DynamicColors? dynamicColors) {
   if (colorMode == ColorMode.yaru) {
     return _getYaruTheme(brightness);
@@ -27,27 +55,10 @@ ThemeData getTheme(ColorMode colorMode, Color customColor, Brightness brightness
     borderRadius: _borderRadius,
   );
 
-  // https://github.com/localsend/localsend/issues/52
-  final String? fontFamily;
-  if (checkPlatform([TargetPlatform.windows])) {
-    fontFamily = switch (LocaleSettings.currentLocale) {
-      AppLocale.ja => 'Yu Gothic UI',
-      AppLocale.ko => 'Malgun Gothic',
-      AppLocale.zhCn => 'Microsoft YaHei UI',
-      AppLocale.zhHk || AppLocale.zhTw => 'Microsoft JhengHei UI',
-      _ => 'Segoe UI Variable Display',
-    };
-  } else if (checkPlatform([TargetPlatform.linux])) {
-    fontFamily = switch (LocaleSettings.currentLocale) {
-      AppLocale.ja => 'Noto Sans CJK JP',
-      AppLocale.ko => 'Noto Sans CJK KR',
-      AppLocale.zhCn => 'Noto Sans CJK SC',
-      AppLocale.zhHk || AppLocale.zhTw => 'Noto Sans CJK TC',
-      _ => 'Noto Sans',
-    };
-  } else {
-    fontFamily = null;
-  }
+  // Cairo is the app font on every platform. CJK locales keep their platform
+  // font as a fallback because Cairo has no CJK glyphs.
+  final cjkFontFamily = _barqCjkFontFamily();
+  final fontFamilyFallback = cjkFontFamily == null ? null : [cjkFontFamily];
 
   return ThemeData(
     colorScheme: colorScheme,
@@ -78,7 +89,8 @@ ThemeData getTheme(ColorMode colorMode, Color customColor, Brightness brightness
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       ),
     ),
-    fontFamily: fontFamily,
+    fontFamily: _barqFontFamily,
+    fontFamilyFallback: fontFamilyFallback,
   );
 }
 
@@ -140,31 +152,72 @@ extension InputDecorationThemeExt on InputDecorationThemeData {
   BorderRadius get borderRadius => _borderRadius;
 }
 
-ColorScheme _determineColorScheme(ColorMode mode, Color customColor, Brightness brightness, DynamicColors? dynamicColors) {
-  final defaultColorScheme = ColorScheme.fromSeed(
-    seedColor: Colors.teal,
-    brightness: brightness,
+// Brand colors of "Barq".
+const _barqEmeraldLight = Color(0xFF00A854);
+const _barqEmeraldDark = Color(0xFF00E676);
+const _barqSurfaceLight = Color(0xFFFFFFFF);
+const _barqSurfaceDark = Color(0xFF0A0A0A);
+const _barqSurfaceOled = Color(0xFF000000);
+const _barqOnSurfaceLight = Color(0xFF0F1412);
+const _barqOnSurfaceDark = Color(0xFFF2F7F4);
+
+/// Barq light theme: white background, dark text, emerald accent.
+ColorScheme get _barqLightColorScheme {
+  return ColorScheme.fromSeed(
+    seedColor: _barqEmeraldLight,
+    brightness: Brightness.light,
+  ).copyWith(
+    primary: _barqEmeraldLight,
+    onPrimary: Colors.white,
+    primaryContainer: const Color(0xFFB7F2D3),
+    onPrimaryContainer: const Color(0xFF00281A),
+    surface: _barqSurfaceLight,
+    onSurface: _barqOnSurfaceLight,
   );
+}
+
+/// Barq dark theme: near-black surface, high-contrast emerald accent.
+ColorScheme get _barqDarkColorScheme {
+  return ColorScheme.fromSeed(
+    seedColor: _barqEmeraldDark,
+    brightness: Brightness.dark,
+  ).copyWith(
+    primary: _barqEmeraldDark,
+    onPrimary: const Color(0xFF00281A),
+    primaryContainer: const Color(0xFF00522F),
+    onPrimaryContainer: const Color(0xFFB7F2D3),
+    surface: _barqSurfaceDark,
+    onSurface: _barqOnSurfaceDark,
+  );
+}
+
+ColorScheme _determineColorScheme(ColorMode mode, Color customColor, Brightness brightness, DynamicColors? dynamicColors) {
+  final barqColorScheme = brightness == Brightness.light ? _barqLightColorScheme : _barqDarkColorScheme;
 
   final colorScheme = switch (mode) {
     ColorMode.system => brightness == Brightness.light ? dynamicColors?.light : dynamicColors?.dark,
-    ColorMode.localsend => null,
-    ColorMode.oled => (dynamicColors?.dark ?? defaultColorScheme).copyWith(
-      surface: Colors.black,
+    ColorMode.localsend => barqColorScheme,
+    ColorMode.oled => _barqDarkColorScheme.copyWith(
+      surface: _barqSurfaceOled,
     ),
     ColorMode.yaru => throw 'Should reach here',
     ColorMode.custom => ColorScheme.fromSeed(
       seedColor: customColor,
       brightness: brightness,
+    ).copyWith(
+      surface: brightness == Brightness.light ? _barqSurfaceLight : _barqSurfaceDark,
+      onSurface: brightness == Brightness.light ? _barqOnSurfaceLight : _barqOnSurfaceDark,
     ),
   };
 
-  return colorScheme ?? defaultColorScheme;
+  return colorScheme ?? barqColorScheme;
 }
 
 ThemeData _getYaruTheme(Brightness brightness) {
   final baseTheme = brightness == Brightness.light ? yaru.yaruLight : yaru.yaruDark;
   final colorScheme = baseTheme.colorScheme;
+  final cjkFontFamily = _barqCjkFontFamily();
+  final fontFamilyFallback = cjkFontFamily == null ? null : [cjkFontFamily];
 
   final lightInputBorder = OutlineInputBorder(
     borderSide: BorderSide(color: colorScheme.secondaryContainer),
@@ -179,6 +232,8 @@ ThemeData _getYaruTheme(Brightness brightness) {
   InputDecorationThemeData;
 
   return baseTheme.copyWith(
+    textTheme: baseTheme.textTheme.apply(fontFamily: _barqFontFamily, fontFamilyFallback: fontFamilyFallback),
+    primaryTextTheme: baseTheme.primaryTextTheme.apply(fontFamily: _barqFontFamily, fontFamilyFallback: fontFamilyFallback),
     // same density on all platforms so desktop matches mobile (defaults to compact on desktop)
     visualDensity: VisualDensity.standard,
     navigationBarTheme: colorScheme.brightness == Brightness.dark

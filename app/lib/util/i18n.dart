@@ -34,6 +34,7 @@ extension AppLocaleExt on AppLocale {
     return switch (this) {
       AppLocale.en => 'English',
       AppLocale.ar => 'العربية',
+      AppLocale.arDz => 'الدارجة الجزائرية',
       AppLocale.az => 'Azərbaycanca',
       AppLocale.be => 'Беларуская',
       AppLocale.bg => 'Български',

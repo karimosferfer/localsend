@@ -3,8 +3,8 @@
 /// Source: assets/i18n
 /// To regenerate, run: `dart run slang`
 ///
-/// Locales: 59
-/// Strings: 22426 (380 per locale)
+/// Locales: 60
+/// Strings: 22839 (380 per locale)
 
 // coverage:ignore-file
 // ignore_for_file: type=lint, unused_import
@@ -64,6 +64,7 @@ import 'strings_uk.g.dart' deferred as l_uk;
 import 'strings_ur.g.dart' deferred as l_ur;
 import 'strings_uz.g.dart' deferred as l_uz;
 import 'strings_vi.g.dart' deferred as l_vi;
+import 'strings_ar_DZ.g.dart' deferred as l_ar_DZ;
 import 'strings_en_IN.g.dart' deferred as l_en_IN;
 import 'strings_es_ES.g.dart' deferred as l_es_ES;
 import 'strings_fil_PH.g.dart' deferred as l_fil_PH;
@@ -132,6 +133,7 @@ enum AppLocale with BaseAppLocale<AppLocale, Translations> {
   ur(languageCode: 'ur'),
   uz(languageCode: 'uz'),
   vi(languageCode: 'vi'),
+  arDz(languageCode: 'ar', countryCode: 'DZ'),
   enIn(languageCode: 'en', countryCode: 'IN'),
   esEs(languageCode: 'es', countryCode: 'ES'),
   filPh(languageCode: 'fil', countryCode: 'PH'),
@@ -512,6 +514,13 @@ enum AppLocale with BaseAppLocale<AppLocale, Translations> {
           cardinalResolver: cardinalResolver,
           ordinalResolver: ordinalResolver,
         );
+      case AppLocale.arDz:
+        await l_ar_DZ.loadLibrary();
+        return l_ar_DZ.TranslationsArDz(
+          overrides: overrides,
+          cardinalResolver: cardinalResolver,
+          ordinalResolver: ordinalResolver,
+        );
       case AppLocale.enIn:
         await l_en_IN.loadLibrary();
         return l_en_IN.TranslationsEnIn(
@@ -881,6 +890,12 @@ enum AppLocale with BaseAppLocale<AppLocale, Translations> {
         );
       case AppLocale.vi:
         return l_vi.TranslationsVi(
+          overrides: overrides,
+          cardinalResolver: cardinalResolver,
+          ordinalResolver: ordinalResolver,
+        );
+      case AppLocale.arDz:
+        return l_ar_DZ.TranslationsArDz(
           overrides: overrides,
           cardinalResolver: cardinalResolver,
           ordinalResolver: ordinalResolver,

@@ -42,64 +42,64 @@ class TranslationsAr extends Translations with BaseTranslations<AppLocale, Trans
   @override
   String get appName => 'Barq';
   @override
-  late final _Translations$general$ar general = _Translations$general$ar._(_root);
+  late final Translations$general$ar general = Translations$general$ar.internal(_root);
   @override
-  late final _Translations$receiveTab$ar receiveTab = _Translations$receiveTab$ar._(_root);
+  late final Translations$receiveTab$ar receiveTab = Translations$receiveTab$ar.internal(_root);
   @override
-  late final _Translations$sendTab$ar sendTab = _Translations$sendTab$ar._(_root);
+  late final Translations$sendTab$ar sendTab = Translations$sendTab$ar.internal(_root);
   @override
-  late final _Translations$settingsTab$ar settingsTab = _Translations$settingsTab$ar._(_root);
+  late final Translations$settingsTab$ar settingsTab = Translations$settingsTab$ar.internal(_root);
   @override
-  late final _Translations$troubleshootPage$ar troubleshootPage = _Translations$troubleshootPage$ar._(_root);
+  late final Translations$troubleshootPage$ar troubleshootPage = Translations$troubleshootPage$ar.internal(_root);
   @override
-  late final _Translations$networkInterfacesPage$ar networkInterfacesPage = _Translations$networkInterfacesPage$ar._(_root);
+  late final Translations$networkInterfacesPage$ar networkInterfacesPage = Translations$networkInterfacesPage$ar.internal(_root);
   @override
-  late final _Translations$receiveHistoryPage$ar receiveHistoryPage = _Translations$receiveHistoryPage$ar._(_root);
+  late final Translations$receiveHistoryPage$ar receiveHistoryPage = Translations$receiveHistoryPage$ar.internal(_root);
   @override
-  late final _Translations$apkPickerPage$ar apkPickerPage = _Translations$apkPickerPage$ar._(_root);
+  late final Translations$apkPickerPage$ar apkPickerPage = Translations$apkPickerPage$ar.internal(_root);
   @override
-  late final _Translations$selectedFilesPage$ar selectedFilesPage = _Translations$selectedFilesPage$ar._(_root);
+  late final Translations$selectedFilesPage$ar selectedFilesPage = Translations$selectedFilesPage$ar.internal(_root);
   @override
-  late final _Translations$deviceDetailsPage$ar deviceDetailsPage = _Translations$deviceDetailsPage$ar._(_root);
+  late final Translations$deviceDetailsPage$ar deviceDetailsPage = Translations$deviceDetailsPage$ar.internal(_root);
   @override
-  late final _Translations$verifyPage$ar verifyPage = _Translations$verifyPage$ar._(_root);
+  late final Translations$verifyPage$ar verifyPage = Translations$verifyPage$ar.internal(_root);
   @override
-  late final _Translations$receivePage$ar receivePage = _Translations$receivePage$ar._(_root);
+  late final Translations$receivePage$ar receivePage = Translations$receivePage$ar.internal(_root);
   @override
-  late final _Translations$receiveOptionsPage$ar receiveOptionsPage = _Translations$receiveOptionsPage$ar._(_root);
+  late final Translations$receiveOptionsPage$ar receiveOptionsPage = Translations$receiveOptionsPage$ar.internal(_root);
   @override
-  late final _Translations$sendPage$ar sendPage = _Translations$sendPage$ar._(_root);
+  late final Translations$sendPage$ar sendPage = Translations$sendPage$ar.internal(_root);
   @override
-  late final _Translations$progressPage$ar progressPage = _Translations$progressPage$ar._(_root);
+  late final Translations$progressPage$ar progressPage = Translations$progressPage$ar.internal(_root);
   @override
-  late final _Translations$webSharePage$ar webSharePage = _Translations$webSharePage$ar._(_root);
+  late final Translations$webSharePage$ar webSharePage = Translations$webSharePage$ar.internal(_root);
   @override
-  late final _Translations$webReceivePage$ar webReceivePage = _Translations$webReceivePage$ar._(_root);
+  late final Translations$webReceivePage$ar webReceivePage = Translations$webReceivePage$ar.internal(_root);
   @override
-  late final _Translations$aboutPage$ar aboutPage = _Translations$aboutPage$ar._(_root);
+  late final Translations$aboutPage$ar aboutPage = Translations$aboutPage$ar.internal(_root);
   @override
-  late final _Translations$donationPage$ar donationPage = _Translations$donationPage$ar._(_root);
+  late final Translations$donationPage$ar donationPage = Translations$donationPage$ar.internal(_root);
   @override
-  late final _Translations$changelogPage$ar changelogPage = _Translations$changelogPage$ar._(_root);
+  late final Translations$changelogPage$ar changelogPage = Translations$changelogPage$ar.internal(_root);
   @override
-  late final _Translations$whatsNewPage$ar whatsNewPage = _Translations$whatsNewPage$ar._(_root);
+  late final Translations$whatsNewPage$ar whatsNewPage = Translations$whatsNewPage$ar.internal(_root);
   @override
-  late final _Translations$aliasGenerator$ar aliasGenerator = _Translations$aliasGenerator$ar._(_root);
+  late final Translations$aliasGenerator$ar aliasGenerator = Translations$aliasGenerator$ar.internal(_root);
   @override
-  late final _Translations$dialogs$ar dialogs = _Translations$dialogs$ar._(_root);
+  late final Translations$dialogs$ar dialogs = Translations$dialogs$ar.internal(_root);
   @override
-  late final _Translations$sanitization$ar sanitization = _Translations$sanitization$ar._(_root);
+  late final Translations$sanitization$ar sanitization = Translations$sanitization$ar.internal(_root);
   @override
-  late final _Translations$tray$ar tray = _Translations$tray$ar._(_root);
+  late final Translations$tray$ar tray = Translations$tray$ar.internal(_root);
   @override
-  late final _Translations$web$ar web = _Translations$web$ar._(_root);
+  late final Translations$web$ar web = Translations$web$ar.internal(_root);
   @override
-  late final _Translations$assetPicker$ar assetPicker = _Translations$assetPicker$ar._(_root);
+  late final Translations$assetPicker$ar assetPicker = Translations$assetPicker$ar.internal(_root);
 }
 
 // Path: general
-class _Translations$general$ar extends Translations$general$en {
-  _Translations$general$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$general$ar extends Translations$general$en {
+  Translations$general$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -183,8 +183,8 @@ class _Translations$general$ar extends Translations$general$en {
 }
 
 // Path: receiveTab
-class _Translations$receiveTab$ar extends Translations$receiveTab$en {
-  _Translations$receiveTab$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$receiveTab$ar extends Translations$receiveTab$en {
+  Translations$receiveTab$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -192,16 +192,16 @@ class _Translations$receiveTab$ar extends Translations$receiveTab$en {
   @override
   String get title => 'استلام';
   @override
-  late final _Translations$receiveTab$infoBox$ar infoBox = _Translations$receiveTab$infoBox$ar._(_root);
+  late final Translations$receiveTab$infoBox$ar infoBox = Translations$receiveTab$infoBox$ar.internal(_root);
   @override
-  late final _Translations$receiveTab$quickSave$ar quickSave = _Translations$receiveTab$quickSave$ar._(_root);
+  late final Translations$receiveTab$quickSave$ar quickSave = Translations$receiveTab$quickSave$ar.internal(_root);
   @override
   String get link => 'الاستلام عبر رابط';
 }
 
 // Path: sendTab
-class _Translations$sendTab$ar extends Translations$sendTab$en {
-  _Translations$sendTab$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$sendTab$ar extends Translations$sendTab$en {
+  Translations$sendTab$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -209,9 +209,9 @@ class _Translations$sendTab$ar extends Translations$sendTab$en {
   @override
   String get title => 'إرسال';
   @override
-  late final _Translations$sendTab$selection$ar selection = _Translations$sendTab$selection$ar._(_root);
+  late final Translations$sendTab$selection$ar selection = Translations$sendTab$selection$ar.internal(_root);
   @override
-  late final _Translations$sendTab$picker$ar picker = _Translations$sendTab$picker$ar._(_root);
+  late final Translations$sendTab$picker$ar picker = Translations$sendTab$picker$ar.internal(_root);
   @override
   String get shareIntentInfo => 'يمكنك أيضًا استخدام ميزة "مشاركة" بجهازك المحمول لتحديد الملفات بسهولة.';
   @override
@@ -225,7 +225,7 @@ class _Translations$sendTab$ar extends Translations$sendTab$en {
   @override
   String get sendMode => 'وضع الإرسال';
   @override
-  late final _Translations$sendTab$sendModes$ar sendModes = _Translations$sendTab$sendModes$ar._(_root);
+  late final Translations$sendTab$sendModes$ar sendModes = Translations$sendTab$sendModes$ar.internal(_root);
   @override
   String get sendModeHelp => 'شرح';
   @override
@@ -235,8 +235,8 @@ class _Translations$sendTab$ar extends Translations$sendTab$en {
 }
 
 // Path: settingsTab
-class _Translations$settingsTab$ar extends Translations$settingsTab$en {
-  _Translations$settingsTab$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$settingsTab$ar extends Translations$settingsTab$en {
+  Translations$settingsTab$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -244,22 +244,22 @@ class _Translations$settingsTab$ar extends Translations$settingsTab$en {
   @override
   String get title => 'الإعدادات';
   @override
-  late final _Translations$settingsTab$general$ar general = _Translations$settingsTab$general$ar._(_root);
+  late final Translations$settingsTab$general$ar general = Translations$settingsTab$general$ar.internal(_root);
   @override
-  late final _Translations$settingsTab$receive$ar receive = _Translations$settingsTab$receive$ar._(_root);
+  late final Translations$settingsTab$receive$ar receive = Translations$settingsTab$receive$ar.internal(_root);
   @override
-  late final _Translations$settingsTab$send$ar send = _Translations$settingsTab$send$ar._(_root);
+  late final Translations$settingsTab$send$ar send = Translations$settingsTab$send$ar.internal(_root);
   @override
-  late final _Translations$settingsTab$network$ar network = _Translations$settingsTab$network$ar._(_root);
+  late final Translations$settingsTab$network$ar network = Translations$settingsTab$network$ar.internal(_root);
   @override
-  late final _Translations$settingsTab$other$ar other = _Translations$settingsTab$other$ar._(_root);
+  late final Translations$settingsTab$other$ar other = Translations$settingsTab$other$ar.internal(_root);
   @override
   String get advancedSettings => 'الإعدادات المتقدمة';
 }
 
 // Path: troubleshootPage
-class _Translations$troubleshootPage$ar extends Translations$troubleshootPage$en {
-  _Translations$troubleshootPage$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$troubleshootPage$ar extends Translations$troubleshootPage$en {
+  Translations$troubleshootPage$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -273,16 +273,16 @@ class _Translations$troubleshootPage$ar extends Translations$troubleshootPage$en
   @override
   String get fixButton => 'إصلاح تلقائيًا';
   @override
-  late final _Translations$troubleshootPage$firewall$ar firewall = _Translations$troubleshootPage$firewall$ar._(_root);
+  late final Translations$troubleshootPage$firewall$ar firewall = Translations$troubleshootPage$firewall$ar.internal(_root);
   @override
-  late final _Translations$troubleshootPage$noDiscovery$ar noDiscovery = _Translations$troubleshootPage$noDiscovery$ar._(_root);
+  late final Translations$troubleshootPage$noDiscovery$ar noDiscovery = Translations$troubleshootPage$noDiscovery$ar.internal(_root);
   @override
-  late final _Translations$troubleshootPage$noConnection$ar noConnection = _Translations$troubleshootPage$noConnection$ar._(_root);
+  late final Translations$troubleshootPage$noConnection$ar noConnection = Translations$troubleshootPage$noConnection$ar.internal(_root);
 }
 
 // Path: networkInterfacesPage
-class _Translations$networkInterfacesPage$ar extends Translations$networkInterfacesPage$en {
-  _Translations$networkInterfacesPage$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$networkInterfacesPage$ar extends Translations$networkInterfacesPage$en {
+  Translations$networkInterfacesPage$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -301,8 +301,8 @@ class _Translations$networkInterfacesPage$ar extends Translations$networkInterfa
 }
 
 // Path: receiveHistoryPage
-class _Translations$receiveHistoryPage$ar extends Translations$receiveHistoryPage$en {
-  _Translations$receiveHistoryPage$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$receiveHistoryPage$ar extends Translations$receiveHistoryPage$en {
+  Translations$receiveHistoryPage$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -316,12 +316,12 @@ class _Translations$receiveHistoryPage$ar extends Translations$receiveHistoryPag
   @override
   String get empty => 'التاريخ فارغ.';
   @override
-  late final _Translations$receiveHistoryPage$entryActions$ar entryActions = _Translations$receiveHistoryPage$entryActions$ar._(_root);
+  late final Translations$receiveHistoryPage$entryActions$ar entryActions = Translations$receiveHistoryPage$entryActions$ar.internal(_root);
 }
 
 // Path: apkPickerPage
-class _Translations$apkPickerPage$ar extends Translations$apkPickerPage$en {
-  _Translations$apkPickerPage$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$apkPickerPage$ar extends Translations$apkPickerPage$en {
+  Translations$apkPickerPage$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -337,8 +337,8 @@ class _Translations$apkPickerPage$ar extends Translations$apkPickerPage$en {
 }
 
 // Path: selectedFilesPage
-class _Translations$selectedFilesPage$ar extends Translations$selectedFilesPage$en {
-  _Translations$selectedFilesPage$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$selectedFilesPage$ar extends Translations$selectedFilesPage$en {
+  Translations$selectedFilesPage$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -348,8 +348,8 @@ class _Translations$selectedFilesPage$ar extends Translations$selectedFilesPage$
 }
 
 // Path: deviceDetailsPage
-class _Translations$deviceDetailsPage$ar extends Translations$deviceDetailsPage$en {
-  _Translations$deviceDetailsPage$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$deviceDetailsPage$ar extends Translations$deviceDetailsPage$en {
+  Translations$deviceDetailsPage$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -361,16 +361,16 @@ class _Translations$deviceDetailsPage$ar extends Translations$deviceDetailsPage$
   @override
   String get verify => 'تحقق';
   @override
-  late final _Translations$deviceDetailsPage$info$ar info = _Translations$deviceDetailsPage$info$ar._(_root);
+  late final Translations$deviceDetailsPage$info$ar info = Translations$deviceDetailsPage$info$ar.internal(_root);
   @override
-  late final _Translations$deviceDetailsPage$channels$ar channels = _Translations$deviceDetailsPage$channels$ar._(_root);
+  late final Translations$deviceDetailsPage$channels$ar channels = Translations$deviceDetailsPage$channels$ar.internal(_root);
   @override
-  late final _Translations$deviceDetailsPage$logs$ar logs = _Translations$deviceDetailsPage$logs$ar._(_root);
+  late final Translations$deviceDetailsPage$logs$ar logs = Translations$deviceDetailsPage$logs$ar.internal(_root);
 }
 
 // Path: verifyPage
-class _Translations$verifyPage$ar extends Translations$verifyPage$en {
-  _Translations$verifyPage$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$verifyPage$ar extends Translations$verifyPage$en {
+  Translations$verifyPage$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -386,8 +386,8 @@ class _Translations$verifyPage$ar extends Translations$verifyPage$en {
 }
 
 // Path: receivePage
-class _Translations$receivePage$ar extends Translations$receivePage$en {
-  _Translations$receivePage$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$receivePage$ar extends Translations$receivePage$en {
+  Translations$receivePage$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -407,8 +407,8 @@ class _Translations$receivePage$ar extends Translations$receivePage$en {
 }
 
 // Path: receiveOptionsPage
-class _Translations$receiveOptionsPage$ar extends Translations$receiveOptionsPage$en {
-  _Translations$receiveOptionsPage$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$receiveOptionsPage$ar extends Translations$receiveOptionsPage$en {
+  Translations$receiveOptionsPage$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -426,8 +426,8 @@ class _Translations$receiveOptionsPage$ar extends Translations$receiveOptionsPag
 }
 
 // Path: sendPage
-class _Translations$sendPage$ar extends Translations$sendPage$en {
-  _Translations$sendPage$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$sendPage$ar extends Translations$sendPage$en {
+  Translations$sendPage$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -445,8 +445,8 @@ class _Translations$sendPage$ar extends Translations$sendPage$en {
 }
 
 // Path: progressPage
-class _Translations$progressPage$ar extends Translations$progressPage$en {
-  _Translations$progressPage$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$progressPage$ar extends Translations$progressPage$en {
+  Translations$progressPage$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -458,14 +458,14 @@ class _Translations$progressPage$ar extends Translations$progressPage$en {
   @override
   String get savedToGallery => 'حُفظ في الصور';
   @override
-  late final _Translations$progressPage$total$ar total = _Translations$progressPage$total$ar._(_root);
+  late final Translations$progressPage$total$ar total = Translations$progressPage$total$ar.internal(_root);
   @override
-  late final _Translations$progressPage$remainingTime$ar remainingTime = _Translations$progressPage$remainingTime$ar._(_root);
+  late final Translations$progressPage$remainingTime$ar remainingTime = Translations$progressPage$remainingTime$ar.internal(_root);
 }
 
 // Path: webSharePage
-class _Translations$webSharePage$ar extends Translations$webSharePage$en {
-  _Translations$webSharePage$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$webSharePage$ar extends Translations$webSharePage$en {
+  Translations$webSharePage$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -503,8 +503,8 @@ class _Translations$webSharePage$ar extends Translations$webSharePage$en {
 }
 
 // Path: webReceivePage
-class _Translations$webReceivePage$ar extends Translations$webReceivePage$en {
-  _Translations$webReceivePage$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$webReceivePage$ar extends Translations$webReceivePage$en {
+  Translations$webReceivePage$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -514,8 +514,8 @@ class _Translations$webReceivePage$ar extends Translations$webReceivePage$en {
 }
 
 // Path: aboutPage
-class _Translations$aboutPage$ar extends Translations$aboutPage$en {
-  _Translations$aboutPage$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$aboutPage$ar extends Translations$aboutPage$en {
+  Translations$aboutPage$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -538,8 +538,8 @@ class _Translations$aboutPage$ar extends Translations$aboutPage$en {
 }
 
 // Path: donationPage
-class _Translations$donationPage$ar extends Translations$donationPage$en {
-  _Translations$donationPage$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$donationPage$ar extends Translations$donationPage$en {
+  Translations$donationPage$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -557,8 +557,8 @@ class _Translations$donationPage$ar extends Translations$donationPage$en {
 }
 
 // Path: changelogPage
-class _Translations$changelogPage$ar extends Translations$changelogPage$en {
-  _Translations$changelogPage$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$changelogPage$ar extends Translations$changelogPage$en {
+  Translations$changelogPage$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -568,8 +568,8 @@ class _Translations$changelogPage$ar extends Translations$changelogPage$en {
 }
 
 // Path: whatsNewPage
-class _Translations$whatsNewPage$ar extends Translations$whatsNewPage$en {
-  _Translations$whatsNewPage$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$whatsNewPage$ar extends Translations$whatsNewPage$en {
+  Translations$whatsNewPage$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -577,12 +577,12 @@ class _Translations$whatsNewPage$ar extends Translations$whatsNewPage$en {
   @override
   String title({required Object version}) => 'ما الجديد في ${version}';
   @override
-  late final _Translations$whatsNewPage$changes$ar changes = _Translations$whatsNewPage$changes$ar._(_root);
+  late final Translations$whatsNewPage$changes$ar changes = Translations$whatsNewPage$changes$ar.internal(_root);
 }
 
 // Path: aliasGenerator
-class _Translations$aliasGenerator$ar extends Translations$aliasGenerator$en {
-  _Translations$aliasGenerator$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$aliasGenerator$ar extends Translations$aliasGenerator$en {
+  Translations$aliasGenerator$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -664,68 +664,68 @@ class _Translations$aliasGenerator$ar extends Translations$aliasGenerator$en {
 }
 
 // Path: dialogs
-class _Translations$dialogs$ar extends Translations$dialogs$en {
-  _Translations$dialogs$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$dialogs$ar extends Translations$dialogs$en {
+  Translations$dialogs$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
   // Translations
   @override
-  late final _Translations$dialogs$addFile$ar addFile = _Translations$dialogs$addFile$ar._(_root);
+  late final Translations$dialogs$addFile$ar addFile = Translations$dialogs$addFile$ar.internal(_root);
   @override
-  late final _Translations$dialogs$openFile$ar openFile = _Translations$dialogs$openFile$ar._(_root);
+  late final Translations$dialogs$openFile$ar openFile = Translations$dialogs$openFile$ar.internal(_root);
   @override
-  late final _Translations$dialogs$addressInput$ar addressInput = _Translations$dialogs$addressInput$ar._(_root);
+  late final Translations$dialogs$addressInput$ar addressInput = Translations$dialogs$addressInput$ar.internal(_root);
   @override
-  late final _Translations$dialogs$cancelSession$ar cancelSession = _Translations$dialogs$cancelSession$ar._(_root);
+  late final Translations$dialogs$cancelSession$ar cancelSession = Translations$dialogs$cancelSession$ar.internal(_root);
   @override
-  late final _Translations$dialogs$cannotOpenFile$ar cannotOpenFile = _Translations$dialogs$cannotOpenFile$ar._(_root);
+  late final Translations$dialogs$cannotOpenFile$ar cannotOpenFile = Translations$dialogs$cannotOpenFile$ar.internal(_root);
   @override
-  late final _Translations$dialogs$encryptionDisabledNotice$ar encryptionDisabledNotice = _Translations$dialogs$encryptionDisabledNotice$ar._(_root);
+  late final Translations$dialogs$encryptionDisabledNotice$ar encryptionDisabledNotice = Translations$dialogs$encryptionDisabledNotice$ar.internal(_root);
   @override
-  late final _Translations$dialogs$errorDialog$ar errorDialog = _Translations$dialogs$errorDialog$ar._(_root);
+  late final Translations$dialogs$errorDialog$ar errorDialog = Translations$dialogs$errorDialog$ar.internal(_root);
   @override
-  late final _Translations$dialogs$favoriteDialog$ar favoriteDialog = _Translations$dialogs$favoriteDialog$ar._(_root);
+  late final Translations$dialogs$favoriteDialog$ar favoriteDialog = Translations$dialogs$favoriteDialog$ar.internal(_root);
   @override
-  late final _Translations$dialogs$favoriteDeleteDialog$ar favoriteDeleteDialog = _Translations$dialogs$favoriteDeleteDialog$ar._(_root);
+  late final Translations$dialogs$favoriteDeleteDialog$ar favoriteDeleteDialog = Translations$dialogs$favoriteDeleteDialog$ar.internal(_root);
   @override
-  late final _Translations$dialogs$favoriteEditDialog$ar favoriteEditDialog = _Translations$dialogs$favoriteEditDialog$ar._(_root);
+  late final Translations$dialogs$favoriteEditDialog$ar favoriteEditDialog = Translations$dialogs$favoriteEditDialog$ar.internal(_root);
   @override
-  late final _Translations$dialogs$fileInfo$ar fileInfo = _Translations$dialogs$fileInfo$ar._(_root);
+  late final Translations$dialogs$fileInfo$ar fileInfo = Translations$dialogs$fileInfo$ar.internal(_root);
   @override
-  late final _Translations$dialogs$fileNameInput$ar fileNameInput = _Translations$dialogs$fileNameInput$ar._(_root);
+  late final Translations$dialogs$fileNameInput$ar fileNameInput = Translations$dialogs$fileNameInput$ar.internal(_root);
   @override
-  late final _Translations$dialogs$historyClearDialog$ar historyClearDialog = _Translations$dialogs$historyClearDialog$ar._(_root);
+  late final Translations$dialogs$historyClearDialog$ar historyClearDialog = Translations$dialogs$historyClearDialog$ar.internal(_root);
   @override
-  late final _Translations$dialogs$localNetworkUnauthorized$ar localNetworkUnauthorized = _Translations$dialogs$localNetworkUnauthorized$ar._(_root);
+  late final Translations$dialogs$localNetworkUnauthorized$ar localNetworkUnauthorized = Translations$dialogs$localNetworkUnauthorized$ar.internal(_root);
   @override
-  late final _Translations$dialogs$messageInput$ar messageInput = _Translations$dialogs$messageInput$ar._(_root);
+  late final Translations$dialogs$messageInput$ar messageInput = Translations$dialogs$messageInput$ar.internal(_root);
   @override
-  late final _Translations$dialogs$noFiles$ar noFiles = _Translations$dialogs$noFiles$ar._(_root);
+  late final Translations$dialogs$noFiles$ar noFiles = Translations$dialogs$noFiles$ar.internal(_root);
   @override
-  late final _Translations$dialogs$noPermission$ar noPermission = _Translations$dialogs$noPermission$ar._(_root);
+  late final Translations$dialogs$noPermission$ar noPermission = Translations$dialogs$noPermission$ar.internal(_root);
   @override
-  late final _Translations$dialogs$notAvailableOnPlatform$ar notAvailableOnPlatform = _Translations$dialogs$notAvailableOnPlatform$ar._(_root);
+  late final Translations$dialogs$notAvailableOnPlatform$ar notAvailableOnPlatform = Translations$dialogs$notAvailableOnPlatform$ar.internal(_root);
   @override
-  late final _Translations$dialogs$qr$ar qr = _Translations$dialogs$qr$ar._(_root);
+  late final Translations$dialogs$qr$ar qr = Translations$dialogs$qr$ar.internal(_root);
   @override
-  late final _Translations$dialogs$quickActions$ar quickActions = _Translations$dialogs$quickActions$ar._(_root);
+  late final Translations$dialogs$quickActions$ar quickActions = Translations$dialogs$quickActions$ar.internal(_root);
   @override
-  late final _Translations$dialogs$quickSaveNotice$ar quickSaveNotice = _Translations$dialogs$quickSaveNotice$ar._(_root);
+  late final Translations$dialogs$quickSaveNotice$ar quickSaveNotice = Translations$dialogs$quickSaveNotice$ar.internal(_root);
   @override
-  late final _Translations$dialogs$quickSaveFromFavoritesNotice$ar quickSaveFromFavoritesNotice =
-      _Translations$dialogs$quickSaveFromFavoritesNotice$ar._(_root);
+  late final Translations$dialogs$quickSaveFromFavoritesNotice$ar quickSaveFromFavoritesNotice =
+      Translations$dialogs$quickSaveFromFavoritesNotice$ar.internal(_root);
   @override
-  late final _Translations$dialogs$pin$ar pin = _Translations$dialogs$pin$ar._(_root);
+  late final Translations$dialogs$pin$ar pin = Translations$dialogs$pin$ar.internal(_root);
   @override
-  late final _Translations$dialogs$sendModeHelp$ar sendModeHelp = _Translations$dialogs$sendModeHelp$ar._(_root);
+  late final Translations$dialogs$sendModeHelp$ar sendModeHelp = Translations$dialogs$sendModeHelp$ar.internal(_root);
   @override
-  late final _Translations$dialogs$zoom$ar zoom = _Translations$dialogs$zoom$ar._(_root);
+  late final Translations$dialogs$zoom$ar zoom = Translations$dialogs$zoom$ar.internal(_root);
 }
 
 // Path: sanitization
-class _Translations$sanitization$ar extends Translations$sanitization$en {
-  _Translations$sanitization$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$sanitization$ar extends Translations$sanitization$en {
+  Translations$sanitization$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -737,8 +737,8 @@ class _Translations$sanitization$ar extends Translations$sanitization$en {
 }
 
 // Path: tray
-class _Translations$tray$ar extends Translations$tray$en {
-  _Translations$tray$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$tray$ar extends Translations$tray$en {
+  Translations$tray$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -752,8 +752,8 @@ class _Translations$tray$ar extends Translations$tray$en {
 }
 
 // Path: web
-class _Translations$web$ar extends Translations$web$en {
-  _Translations$web$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$web$ar extends Translations$web$en {
+  Translations$web$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -777,8 +777,8 @@ class _Translations$web$ar extends Translations$web$en {
 }
 
 // Path: assetPicker
-class _Translations$assetPicker$ar extends Translations$assetPicker$en {
-  _Translations$assetPicker$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$assetPicker$ar extends Translations$assetPicker$en {
+  Translations$assetPicker$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -843,8 +843,8 @@ class _Translations$assetPicker$ar extends Translations$assetPicker$en {
 }
 
 // Path: receiveTab.infoBox
-class _Translations$receiveTab$infoBox$ar extends Translations$receiveTab$infoBox$en {
-  _Translations$receiveTab$infoBox$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$receiveTab$infoBox$ar extends Translations$receiveTab$infoBox$en {
+  Translations$receiveTab$infoBox$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -858,8 +858,8 @@ class _Translations$receiveTab$infoBox$ar extends Translations$receiveTab$infoBo
 }
 
 // Path: receiveTab.quickSave
-class _Translations$receiveTab$quickSave$ar extends Translations$receiveTab$quickSave$en {
-  _Translations$receiveTab$quickSave$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$receiveTab$quickSave$ar extends Translations$receiveTab$quickSave$en {
+  Translations$receiveTab$quickSave$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -873,8 +873,8 @@ class _Translations$receiveTab$quickSave$ar extends Translations$receiveTab$quic
 }
 
 // Path: sendTab.selection
-class _Translations$sendTab$selection$ar extends Translations$sendTab$selection$en {
-  _Translations$sendTab$selection$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$sendTab$selection$ar extends Translations$sendTab$selection$en {
+  Translations$sendTab$selection$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -888,8 +888,8 @@ class _Translations$sendTab$selection$ar extends Translations$sendTab$selection$
 }
 
 // Path: sendTab.picker
-class _Translations$sendTab$picker$ar extends Translations$sendTab$picker$en {
-  _Translations$sendTab$picker$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$sendTab$picker$ar extends Translations$sendTab$picker$en {
+  Translations$sendTab$picker$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -909,8 +909,8 @@ class _Translations$sendTab$picker$ar extends Translations$sendTab$picker$en {
 }
 
 // Path: sendTab.sendModes
-class _Translations$sendTab$sendModes$ar extends Translations$sendTab$sendModes$en {
-  _Translations$sendTab$sendModes$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$sendTab$sendModes$ar extends Translations$sendTab$sendModes$en {
+  Translations$sendTab$sendModes$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -924,8 +924,8 @@ class _Translations$sendTab$sendModes$ar extends Translations$sendTab$sendModes$
 }
 
 // Path: settingsTab.general
-class _Translations$settingsTab$general$ar extends Translations$settingsTab$general$en {
-  _Translations$settingsTab$general$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$settingsTab$general$ar extends Translations$settingsTab$general$en {
+  Translations$settingsTab$general$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -935,17 +935,17 @@ class _Translations$settingsTab$general$ar extends Translations$settingsTab$gene
   @override
   String get brightness => 'السمة';
   @override
-  late final _Translations$settingsTab$general$brightnessOptions$ar brightnessOptions = _Translations$settingsTab$general$brightnessOptions$ar._(
+  late final Translations$settingsTab$general$brightnessOptions$ar brightnessOptions = Translations$settingsTab$general$brightnessOptions$ar.internal(
     _root,
   );
   @override
   String get color => 'اللون';
   @override
-  late final _Translations$settingsTab$general$colorOptions$ar colorOptions = _Translations$settingsTab$general$colorOptions$ar._(_root);
+  late final Translations$settingsTab$general$colorOptions$ar colorOptions = Translations$settingsTab$general$colorOptions$ar.internal(_root);
   @override
   String get language => 'اللغة';
   @override
-  late final _Translations$settingsTab$general$languageOptions$ar languageOptions = _Translations$settingsTab$general$languageOptions$ar._(_root);
+  late final Translations$settingsTab$general$languageOptions$ar languageOptions = Translations$settingsTab$general$languageOptions$ar.internal(_root);
   @override
   String get saveWindowPlacement => 'إنهاء: حفظ موقع النافذة';
   @override
@@ -971,8 +971,8 @@ class _Translations$settingsTab$general$ar extends Translations$settingsTab$gene
 }
 
 // Path: settingsTab.receive
-class _Translations$settingsTab$receive$ar extends Translations$settingsTab$receive$en {
-  _Translations$settingsTab$receive$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$settingsTab$receive$ar extends Translations$settingsTab$receive$en {
+  Translations$settingsTab$receive$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1000,8 +1000,8 @@ class _Translations$settingsTab$receive$ar extends Translations$settingsTab$rece
 }
 
 // Path: settingsTab.send
-class _Translations$settingsTab$send$ar extends Translations$settingsTab$send$en {
-  _Translations$settingsTab$send$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$settingsTab$send$ar extends Translations$settingsTab$send$en {
+  Translations$settingsTab$send$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1015,8 +1015,8 @@ class _Translations$settingsTab$send$ar extends Translations$settingsTab$send$en
 }
 
 // Path: settingsTab.network
-class _Translations$settingsTab$network$ar extends Translations$settingsTab$network$en {
-  _Translations$settingsTab$network$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$settingsTab$network$ar extends Translations$settingsTab$network$en {
+  Translations$settingsTab$network$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1038,7 +1038,7 @@ class _Translations$settingsTab$network$ar extends Translations$settingsTab$netw
   @override
   String get network => 'الشبكة';
   @override
-  late final _Translations$settingsTab$network$networkOptions$ar networkOptions = _Translations$settingsTab$network$networkOptions$ar._(_root);
+  late final Translations$settingsTab$network$networkOptions$ar networkOptions = Translations$settingsTab$network$networkOptions$ar.internal(_root);
   @override
   String get discoveryTimeout => 'مهلة الاكتشاف';
   @override
@@ -1058,8 +1058,8 @@ class _Translations$settingsTab$network$ar extends Translations$settingsTab$netw
 }
 
 // Path: settingsTab.other
-class _Translations$settingsTab$other$ar extends Translations$settingsTab$other$en {
-  _Translations$settingsTab$other$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$settingsTab$other$ar extends Translations$settingsTab$other$en {
+  Translations$settingsTab$other$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1077,8 +1077,8 @@ class _Translations$settingsTab$other$ar extends Translations$settingsTab$other$
 }
 
 // Path: troubleshootPage.firewall
-class _Translations$troubleshootPage$firewall$ar extends Translations$troubleshootPage$firewall$en {
-  _Translations$troubleshootPage$firewall$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$troubleshootPage$firewall$ar extends Translations$troubleshootPage$firewall$en {
+  Translations$troubleshootPage$firewall$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1093,8 +1093,8 @@ class _Translations$troubleshootPage$firewall$ar extends Translations$troublesho
 }
 
 // Path: troubleshootPage.noDiscovery
-class _Translations$troubleshootPage$noDiscovery$ar extends Translations$troubleshootPage$noDiscovery$en {
-  _Translations$troubleshootPage$noDiscovery$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$troubleshootPage$noDiscovery$ar extends Translations$troubleshootPage$noDiscovery$en {
+  Translations$troubleshootPage$noDiscovery$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1107,8 +1107,8 @@ class _Translations$troubleshootPage$noDiscovery$ar extends Translations$trouble
 }
 
 // Path: troubleshootPage.noConnection
-class _Translations$troubleshootPage$noConnection$ar extends Translations$troubleshootPage$noConnection$en {
-  _Translations$troubleshootPage$noConnection$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$troubleshootPage$noConnection$ar extends Translations$troubleshootPage$noConnection$en {
+  Translations$troubleshootPage$noConnection$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1121,8 +1121,8 @@ class _Translations$troubleshootPage$noConnection$ar extends Translations$troubl
 }
 
 // Path: receiveHistoryPage.entryActions
-class _Translations$receiveHistoryPage$entryActions$ar extends Translations$receiveHistoryPage$entryActions$en {
-  _Translations$receiveHistoryPage$entryActions$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$receiveHistoryPage$entryActions$ar extends Translations$receiveHistoryPage$entryActions$en {
+  Translations$receiveHistoryPage$entryActions$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1138,8 +1138,8 @@ class _Translations$receiveHistoryPage$entryActions$ar extends Translations$rece
 }
 
 // Path: deviceDetailsPage.info
-class _Translations$deviceDetailsPage$info$ar extends Translations$deviceDetailsPage$info$en {
-  _Translations$deviceDetailsPage$info$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$deviceDetailsPage$info$ar extends Translations$deviceDetailsPage$info$en {
+  Translations$deviceDetailsPage$info$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1153,8 +1153,8 @@ class _Translations$deviceDetailsPage$info$ar extends Translations$deviceDetails
 }
 
 // Path: deviceDetailsPage.channels
-class _Translations$deviceDetailsPage$channels$ar extends Translations$deviceDetailsPage$channels$en {
-  _Translations$deviceDetailsPage$channels$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$deviceDetailsPage$channels$ar extends Translations$deviceDetailsPage$channels$en {
+  Translations$deviceDetailsPage$channels$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1178,8 +1178,8 @@ class _Translations$deviceDetailsPage$channels$ar extends Translations$deviceDet
 }
 
 // Path: deviceDetailsPage.logs
-class _Translations$deviceDetailsPage$logs$ar extends Translations$deviceDetailsPage$logs$en {
-  _Translations$deviceDetailsPage$logs$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$deviceDetailsPage$logs$ar extends Translations$deviceDetailsPage$logs$en {
+  Translations$deviceDetailsPage$logs$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1199,14 +1199,14 @@ class _Translations$deviceDetailsPage$logs$ar extends Translations$deviceDetails
 }
 
 // Path: progressPage.total
-class _Translations$progressPage$total$ar extends Translations$progressPage$total$en {
-  _Translations$progressPage$total$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$progressPage$total$ar extends Translations$progressPage$total$en {
+  Translations$progressPage$total$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
   // Translations
   @override
-  late final _Translations$progressPage$total$title$ar title = _Translations$progressPage$total$title$ar._(_root);
+  late final Translations$progressPage$total$title$ar title = Translations$progressPage$total$title$ar.internal(_root);
   @override
   String count({required Object curr, required Object n}) => 'ملفات: ${curr} / ${n}';
   @override
@@ -1216,8 +1216,8 @@ class _Translations$progressPage$total$ar extends Translations$progressPage$tota
 }
 
 // Path: progressPage.remainingTime
-class _Translations$progressPage$remainingTime$ar extends Translations$progressPage$remainingTime$en {
-  _Translations$progressPage$remainingTime$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$progressPage$remainingTime$ar extends Translations$progressPage$remainingTime$en {
+  Translations$progressPage$remainingTime$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1240,19 +1240,19 @@ class _Translations$progressPage$remainingTime$ar extends Translations$progressP
 }
 
 // Path: whatsNewPage.changes
-class _Translations$whatsNewPage$changes$ar extends Translations$whatsNewPage$changes$en {
-  _Translations$whatsNewPage$changes$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$whatsNewPage$changes$ar extends Translations$whatsNewPage$changes$en {
+  Translations$whatsNewPage$changes$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
   // Translations
   @override
-  late final _Translations$whatsNewPage$changes$v1_18_0$ar v1_18_0 = _Translations$whatsNewPage$changes$v1_18_0$ar._(_root);
+  late final Translations$whatsNewPage$changes$v1_18_0$ar v1_18_0 = Translations$whatsNewPage$changes$v1_18_0$ar.internal(_root);
 }
 
 // Path: dialogs.addFile
-class _Translations$dialogs$addFile$ar extends Translations$dialogs$addFile$en {
-  _Translations$dialogs$addFile$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$dialogs$addFile$ar extends Translations$dialogs$addFile$en {
+  Translations$dialogs$addFile$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1264,8 +1264,8 @@ class _Translations$dialogs$addFile$ar extends Translations$dialogs$addFile$en {
 }
 
 // Path: dialogs.openFile
-class _Translations$dialogs$openFile$ar extends Translations$dialogs$openFile$en {
-  _Translations$dialogs$openFile$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$dialogs$openFile$ar extends Translations$dialogs$openFile$en {
+  Translations$dialogs$openFile$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1277,8 +1277,8 @@ class _Translations$dialogs$openFile$ar extends Translations$dialogs$openFile$en
 }
 
 // Path: dialogs.addressInput
-class _Translations$dialogs$addressInput$ar extends Translations$dialogs$addressInput$en {
-  _Translations$dialogs$addressInput$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$dialogs$addressInput$ar extends Translations$dialogs$addressInput$en {
+  Translations$dialogs$addressInput$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1294,8 +1294,8 @@ class _Translations$dialogs$addressInput$ar extends Translations$dialogs$address
 }
 
 // Path: dialogs.cancelSession
-class _Translations$dialogs$cancelSession$ar extends Translations$dialogs$cancelSession$en {
-  _Translations$dialogs$cancelSession$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$dialogs$cancelSession$ar extends Translations$dialogs$cancelSession$en {
+  Translations$dialogs$cancelSession$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1307,8 +1307,8 @@ class _Translations$dialogs$cancelSession$ar extends Translations$dialogs$cancel
 }
 
 // Path: dialogs.cannotOpenFile
-class _Translations$dialogs$cannotOpenFile$ar extends Translations$dialogs$cannotOpenFile$en {
-  _Translations$dialogs$cannotOpenFile$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$dialogs$cannotOpenFile$ar extends Translations$dialogs$cannotOpenFile$en {
+  Translations$dialogs$cannotOpenFile$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1320,8 +1320,8 @@ class _Translations$dialogs$cannotOpenFile$ar extends Translations$dialogs$canno
 }
 
 // Path: dialogs.encryptionDisabledNotice
-class _Translations$dialogs$encryptionDisabledNotice$ar extends Translations$dialogs$encryptionDisabledNotice$en {
-  _Translations$dialogs$encryptionDisabledNotice$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$dialogs$encryptionDisabledNotice$ar extends Translations$dialogs$encryptionDisabledNotice$en {
+  Translations$dialogs$encryptionDisabledNotice$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1333,8 +1333,8 @@ class _Translations$dialogs$encryptionDisabledNotice$ar extends Translations$dia
 }
 
 // Path: dialogs.errorDialog
-class _Translations$dialogs$errorDialog$ar extends Translations$dialogs$errorDialog$en {
-  _Translations$dialogs$errorDialog$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$dialogs$errorDialog$ar extends Translations$dialogs$errorDialog$en {
+  Translations$dialogs$errorDialog$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1344,8 +1344,8 @@ class _Translations$dialogs$errorDialog$ar extends Translations$dialogs$errorDia
 }
 
 // Path: dialogs.favoriteDialog
-class _Translations$dialogs$favoriteDialog$ar extends Translations$dialogs$favoriteDialog$en {
-  _Translations$dialogs$favoriteDialog$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$dialogs$favoriteDialog$ar extends Translations$dialogs$favoriteDialog$en {
+  Translations$dialogs$favoriteDialog$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1359,8 +1359,8 @@ class _Translations$dialogs$favoriteDialog$ar extends Translations$dialogs$favor
 }
 
 // Path: dialogs.favoriteDeleteDialog
-class _Translations$dialogs$favoriteDeleteDialog$ar extends Translations$dialogs$favoriteDeleteDialog$en {
-  _Translations$dialogs$favoriteDeleteDialog$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$dialogs$favoriteDeleteDialog$ar extends Translations$dialogs$favoriteDeleteDialog$en {
+  Translations$dialogs$favoriteDeleteDialog$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1372,8 +1372,8 @@ class _Translations$dialogs$favoriteDeleteDialog$ar extends Translations$dialogs
 }
 
 // Path: dialogs.favoriteEditDialog
-class _Translations$dialogs$favoriteEditDialog$ar extends Translations$dialogs$favoriteEditDialog$en {
-  _Translations$dialogs$favoriteEditDialog$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$dialogs$favoriteEditDialog$ar extends Translations$dialogs$favoriteEditDialog$en {
+  Translations$dialogs$favoriteEditDialog$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1395,8 +1395,8 @@ class _Translations$dialogs$favoriteEditDialog$ar extends Translations$dialogs$f
 }
 
 // Path: dialogs.fileInfo
-class _Translations$dialogs$fileInfo$ar extends Translations$dialogs$fileInfo$en {
-  _Translations$dialogs$fileInfo$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$dialogs$fileInfo$ar extends Translations$dialogs$fileInfo$en {
+  Translations$dialogs$fileInfo$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1416,8 +1416,8 @@ class _Translations$dialogs$fileInfo$ar extends Translations$dialogs$fileInfo$en
 }
 
 // Path: dialogs.fileNameInput
-class _Translations$dialogs$fileNameInput$ar extends Translations$dialogs$fileNameInput$en {
-  _Translations$dialogs$fileNameInput$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$dialogs$fileNameInput$ar extends Translations$dialogs$fileNameInput$en {
+  Translations$dialogs$fileNameInput$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1429,8 +1429,8 @@ class _Translations$dialogs$fileNameInput$ar extends Translations$dialogs$fileNa
 }
 
 // Path: dialogs.historyClearDialog
-class _Translations$dialogs$historyClearDialog$ar extends Translations$dialogs$historyClearDialog$en {
-  _Translations$dialogs$historyClearDialog$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$dialogs$historyClearDialog$ar extends Translations$dialogs$historyClearDialog$en {
+  Translations$dialogs$historyClearDialog$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1442,8 +1442,8 @@ class _Translations$dialogs$historyClearDialog$ar extends Translations$dialogs$h
 }
 
 // Path: dialogs.localNetworkUnauthorized
-class _Translations$dialogs$localNetworkUnauthorized$ar extends Translations$dialogs$localNetworkUnauthorized$en {
-  _Translations$dialogs$localNetworkUnauthorized$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$dialogs$localNetworkUnauthorized$ar extends Translations$dialogs$localNetworkUnauthorized$en {
+  Translations$dialogs$localNetworkUnauthorized$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1457,8 +1457,8 @@ class _Translations$dialogs$localNetworkUnauthorized$ar extends Translations$dia
 }
 
 // Path: dialogs.messageInput
-class _Translations$dialogs$messageInput$ar extends Translations$dialogs$messageInput$en {
-  _Translations$dialogs$messageInput$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$dialogs$messageInput$ar extends Translations$dialogs$messageInput$en {
+  Translations$dialogs$messageInput$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1470,8 +1470,8 @@ class _Translations$dialogs$messageInput$ar extends Translations$dialogs$message
 }
 
 // Path: dialogs.noFiles
-class _Translations$dialogs$noFiles$ar extends Translations$dialogs$noFiles$en {
-  _Translations$dialogs$noFiles$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$dialogs$noFiles$ar extends Translations$dialogs$noFiles$en {
+  Translations$dialogs$noFiles$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1483,8 +1483,8 @@ class _Translations$dialogs$noFiles$ar extends Translations$dialogs$noFiles$en {
 }
 
 // Path: dialogs.noPermission
-class _Translations$dialogs$noPermission$ar extends Translations$dialogs$noPermission$en {
-  _Translations$dialogs$noPermission$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$dialogs$noPermission$ar extends Translations$dialogs$noPermission$en {
+  Translations$dialogs$noPermission$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1496,8 +1496,8 @@ class _Translations$dialogs$noPermission$ar extends Translations$dialogs$noPermi
 }
 
 // Path: dialogs.notAvailableOnPlatform
-class _Translations$dialogs$notAvailableOnPlatform$ar extends Translations$dialogs$notAvailableOnPlatform$en {
-  _Translations$dialogs$notAvailableOnPlatform$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$dialogs$notAvailableOnPlatform$ar extends Translations$dialogs$notAvailableOnPlatform$en {
+  Translations$dialogs$notAvailableOnPlatform$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1509,8 +1509,8 @@ class _Translations$dialogs$notAvailableOnPlatform$ar extends Translations$dialo
 }
 
 // Path: dialogs.qr
-class _Translations$dialogs$qr$ar extends Translations$dialogs$qr$en {
-  _Translations$dialogs$qr$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$dialogs$qr$ar extends Translations$dialogs$qr$en {
+  Translations$dialogs$qr$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1520,8 +1520,8 @@ class _Translations$dialogs$qr$ar extends Translations$dialogs$qr$en {
 }
 
 // Path: dialogs.quickActions
-class _Translations$dialogs$quickActions$ar extends Translations$dialogs$quickActions$en {
-  _Translations$dialogs$quickActions$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$dialogs$quickActions$ar extends Translations$dialogs$quickActions$en {
+  Translations$dialogs$quickActions$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1541,8 +1541,8 @@ class _Translations$dialogs$quickActions$ar extends Translations$dialogs$quickAc
 }
 
 // Path: dialogs.quickSaveNotice
-class _Translations$dialogs$quickSaveNotice$ar extends Translations$dialogs$quickSaveNotice$en {
-  _Translations$dialogs$quickSaveNotice$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$dialogs$quickSaveNotice$ar extends Translations$dialogs$quickSaveNotice$en {
+  Translations$dialogs$quickSaveNotice$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1554,8 +1554,8 @@ class _Translations$dialogs$quickSaveNotice$ar extends Translations$dialogs$quic
 }
 
 // Path: dialogs.quickSaveFromFavoritesNotice
-class _Translations$dialogs$quickSaveFromFavoritesNotice$ar extends Translations$dialogs$quickSaveFromFavoritesNotice$en {
-  _Translations$dialogs$quickSaveFromFavoritesNotice$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$dialogs$quickSaveFromFavoritesNotice$ar extends Translations$dialogs$quickSaveFromFavoritesNotice$en {
+  Translations$dialogs$quickSaveFromFavoritesNotice$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1569,8 +1569,8 @@ class _Translations$dialogs$quickSaveFromFavoritesNotice$ar extends Translations
 }
 
 // Path: dialogs.pin
-class _Translations$dialogs$pin$ar extends Translations$dialogs$pin$en {
-  _Translations$dialogs$pin$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$dialogs$pin$ar extends Translations$dialogs$pin$en {
+  Translations$dialogs$pin$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1580,8 +1580,8 @@ class _Translations$dialogs$pin$ar extends Translations$dialogs$pin$en {
 }
 
 // Path: dialogs.sendModeHelp
-class _Translations$dialogs$sendModeHelp$ar extends Translations$dialogs$sendModeHelp$en {
-  _Translations$dialogs$sendModeHelp$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$dialogs$sendModeHelp$ar extends Translations$dialogs$sendModeHelp$en {
+  Translations$dialogs$sendModeHelp$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1597,8 +1597,8 @@ class _Translations$dialogs$sendModeHelp$ar extends Translations$dialogs$sendMod
 }
 
 // Path: dialogs.zoom
-class _Translations$dialogs$zoom$ar extends Translations$dialogs$zoom$en {
-  _Translations$dialogs$zoom$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$dialogs$zoom$ar extends Translations$dialogs$zoom$en {
+  Translations$dialogs$zoom$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1608,8 +1608,8 @@ class _Translations$dialogs$zoom$ar extends Translations$dialogs$zoom$en {
 }
 
 // Path: settingsTab.general.brightnessOptions
-class _Translations$settingsTab$general$brightnessOptions$ar extends Translations$settingsTab$general$brightnessOptions$en {
-  _Translations$settingsTab$general$brightnessOptions$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$settingsTab$general$brightnessOptions$ar extends Translations$settingsTab$general$brightnessOptions$en {
+  Translations$settingsTab$general$brightnessOptions$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1623,8 +1623,8 @@ class _Translations$settingsTab$general$brightnessOptions$ar extends Translation
 }
 
 // Path: settingsTab.general.colorOptions
-class _Translations$settingsTab$general$colorOptions$ar extends Translations$settingsTab$general$colorOptions$en {
-  _Translations$settingsTab$general$colorOptions$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$settingsTab$general$colorOptions$ar extends Translations$settingsTab$general$colorOptions$en {
+  Translations$settingsTab$general$colorOptions$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1638,8 +1638,8 @@ class _Translations$settingsTab$general$colorOptions$ar extends Translations$set
 }
 
 // Path: settingsTab.general.languageOptions
-class _Translations$settingsTab$general$languageOptions$ar extends Translations$settingsTab$general$languageOptions$en {
-  _Translations$settingsTab$general$languageOptions$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$settingsTab$general$languageOptions$ar extends Translations$settingsTab$general$languageOptions$en {
+  Translations$settingsTab$general$languageOptions$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1649,8 +1649,8 @@ class _Translations$settingsTab$general$languageOptions$ar extends Translations$
 }
 
 // Path: settingsTab.network.networkOptions
-class _Translations$settingsTab$network$networkOptions$ar extends Translations$settingsTab$network$networkOptions$en {
-  _Translations$settingsTab$network$networkOptions$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$settingsTab$network$networkOptions$ar extends Translations$settingsTab$network$networkOptions$en {
+  Translations$settingsTab$network$networkOptions$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1662,8 +1662,8 @@ class _Translations$settingsTab$network$networkOptions$ar extends Translations$s
 }
 
 // Path: progressPage.total.title
-class _Translations$progressPage$total$title$ar extends Translations$progressPage$total$title$en {
-  _Translations$progressPage$total$title$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$progressPage$total$title$ar extends Translations$progressPage$total$title$en {
+  Translations$progressPage$total$title$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 
@@ -1679,8 +1679,8 @@ class _Translations$progressPage$total$title$ar extends Translations$progressPag
 }
 
 // Path: whatsNewPage.changes.v1_18_0
-class _Translations$whatsNewPage$changes$v1_18_0$ar extends Translations$whatsNewPage$changes$v1_18_0$en with WhatsNewStrings {
-  _Translations$whatsNewPage$changes$v1_18_0$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+class Translations$whatsNewPage$changes$v1_18_0$ar extends Translations$whatsNewPage$changes$v1_18_0$en with WhatsNewStrings {
+  Translations$whatsNewPage$changes$v1_18_0$ar.internal(TranslationsAr root) : this._root = root, super.internal(root);
 
   final TranslationsAr _root; // ignore: unused_field
 

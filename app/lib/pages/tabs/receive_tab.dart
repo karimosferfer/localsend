@@ -88,14 +88,23 @@ class _ReceiveTabState extends State<ReceiveTab> {
                         ),
                         FittedBox(
                           fit: BoxFit.scaleDown,
-                          child: Text(serverState?.alias ?? alias, style: const TextStyle(fontSize: 48)),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: Text(
+                              serverState?.alias ?? alias,
+                              style: Theme.of(context).textTheme.headlineLarge?.copyWith(fontSize: 28),
+                            ),
+                          ),
                         ),
                         InitialFadeTransition(
                           duration: const Duration(milliseconds: 300),
                           delay: const Duration(milliseconds: 500),
                           child: Text(
                             serverState == null ? t.general.offline : localIps.map((ip) => '#${ip.visualId}').toSet().join(' '),
-                            style: const TextStyle(fontSize: 24),
+                            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                              color: Theme.of(context).colorScheme.onSurfaceVariant,
+                              letterSpacing: 2,
+                            ),
                             textAlign: TextAlign.center,
                           ),
                         ),

@@ -139,6 +139,23 @@ class _HomePageState extends State<HomePage> with Refena {
                     left: sizingInformation.isMobile,
                     child: Stack(
                       children: [
+                        // Soft phosphor glow at the top of the screen.
+                        Positioned.fill(
+                          child: IgnorePointer(
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                gradient: RadialGradient(
+                                  center: const Alignment(0, -1.2),
+                                  radius: 1.1,
+                                  colors: [
+                                    Theme.of(context).colorScheme.primary.withValues(alpha: 0.09),
+                                    Theme.of(context).colorScheme.primary.withValues(alpha: 0),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
                         PageView(
                           controller: vm.controller,
                           physics: const NeverScrollableScrollPhysics(),
@@ -170,12 +187,17 @@ class _HomePageState extends State<HomePage> with Refena {
               ],
             ),
             bottomNavigationBar: sizingInformation.isMobile
-                ? NavigationBar(
-                    selectedIndex: vm.currentTab.index,
-                    onDestinationSelected: (index) => vm.changeTab(HomeTab.values[index]),
-                    destinations: HomeTab.values.map((tab) {
-                      return NavigationDestination(icon: Icon(tab.icon), label: tab.label);
-                    }).toList(),
+                ? DecoratedBox(
+                    decoration: BoxDecoration(
+                      border: Border(top: BorderSide(color: Theme.of(context).colorScheme.outline)),
+                    ),
+                    child: NavigationBar(
+                      selectedIndex: vm.currentTab.index,
+                      onDestinationSelected: (index) => vm.changeTab(HomeTab.values[index]),
+                      destinations: HomeTab.values.map((tab) {
+                        return NavigationDestination(icon: Icon(tab.icon), label: tab.label);
+                      }).toList(),
+                    ),
                   )
                 : null,
           );

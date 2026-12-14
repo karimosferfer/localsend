@@ -69,26 +69,27 @@ TextTheme _applyFonts(TextTheme base) {
       fontFamily: _pixelFontFamily,
       fontFamilyFallback: pixelFallback,
       fontSize: size,
-      height: 1.5,
+      // Pixel fonts need room above and below, otherwise the grid looks cramped.
+      height: 1.65,
       letterSpacing: 0.5,
       fontWeight: FontWeight.w400,
     );
   }
 
   return body.copyWith(
-    displayLarge: pixel(body.displayLarge, 34),
-    displayMedium: pixel(body.displayMedium, 27),
-    displaySmall: pixel(body.displaySmall, 22),
-    headlineLarge: pixel(body.headlineLarge, 24),
-    headlineMedium: pixel(body.headlineMedium, 21),
-    headlineSmall: pixel(body.headlineSmall, 17),
-    titleLarge: pixel(body.titleLarge, 15),
-    titleMedium: pixel(body.titleMedium, 12),
-    labelLarge: pixel(body.labelLarge, 10),
-    labelMedium: pixel(body.labelMedium, 9),
-    bodyLarge: body.bodyLarge?.copyWith(fontSize: 16, height: 1.4, letterSpacing: 0),
-    bodyMedium: body.bodyMedium?.copyWith(fontSize: 14, height: 1.4, letterSpacing: 0),
-    bodySmall: body.bodySmall?.copyWith(fontSize: 12, height: 1.4, letterSpacing: 0),
+    displayLarge: pixel(body.displayLarge, 32),
+    displayMedium: pixel(body.displayMedium, 26),
+    displaySmall: pixel(body.displaySmall, 21),
+    headlineLarge: pixel(body.headlineLarge, 23),
+    headlineMedium: pixel(body.headlineMedium, 19),
+    headlineSmall: pixel(body.headlineSmall, 16),
+    titleLarge: pixel(body.titleLarge, 14),
+    titleMedium: pixel(body.titleMedium, 12.5),
+    labelLarge: pixel(body.labelLarge, 10.5),
+    labelMedium: pixel(body.labelMedium, 9.5),
+    bodyLarge: body.bodyLarge?.copyWith(fontSize: 16, height: 1.45, letterSpacing: 0),
+    bodyMedium: body.bodyMedium?.copyWith(fontSize: 14, height: 1.45, letterSpacing: 0),
+    bodySmall: body.bodySmall?.copyWith(fontSize: 12.5, height: 1.45, letterSpacing: 0),
   );
 }
 
@@ -137,7 +138,21 @@ ThemeData getTheme(ColorMode colorMode, Color customColor, Brightness brightness
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: false,
+      titleTextStyle: TextStyle(
+        fontFamily: _pixelFontFamily,
+        fontFamilyFallback: fontFamilyFallback,
+        fontSize: 13,
+        height: 1.6,
+        letterSpacing: 0.5,
+        color: colorScheme.primary,
+      ),
       shape: Border(bottom: BorderSide(color: colorScheme.outline, width: 1)),
+    ),
+    iconTheme: IconThemeData(color: colorScheme.onSurfaceVariant),
+    textSelectionTheme: TextSelectionThemeData(
+      cursorColor: colorScheme.primary,
+      selectionColor: colorScheme.primary.withValues(alpha: 0.3),
+      selectionHandleColor: colorScheme.primary,
     ),
     cardTheme: CardThemeData(
       color: panel,
@@ -161,8 +176,16 @@ ThemeData getTheme(ColorMode colorMode, Color customColor, Brightness brightness
         fontFamily: _pixelFontFamily,
         fontFamilyFallback: fontFamilyFallback,
         fontSize: 13,
+        height: 1.6,
         letterSpacing: 0.5,
         color: colorScheme.primary,
+      ),
+      contentTextStyle: TextStyle(
+        fontFamily: _barqFontFamily,
+        fontFamilyFallback: fontFamilyFallback,
+        fontSize: 14,
+        height: 1.5,
+        color: colorScheme.onSurface,
       ),
     ),
     bottomSheetTheme: BottomSheetThemeData(
@@ -266,16 +289,20 @@ ThemeData getTheme(ColorMode colorMode, Color customColor, Brightness brightness
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: panel,
       surfaceTintColor: Colors.transparent,
-      indicatorColor: colorScheme.primary.withValues(alpha: 0.18),
+      height: 72,
+      elevation: 0,
+      indicatorColor: colorScheme.primary.withValues(alpha: 0.14),
+      indicatorShape: const RoundedRectangleBorder(borderRadius: _borderRadius),
       iconTheme: WidgetStateProperty.resolveWith(
-        (states) => IconThemeData(color: states.contains(WidgetState.selected) ? colorScheme.primary : colorScheme.onSurfaceVariant),
+        (states) => IconThemeData(color: states.contains(WidgetState.selected) ? colorScheme.primary : colorScheme.onSurfaceVariant, size: 24),
       ),
       labelTextStyle: WidgetStateProperty.resolveWith(
         (states) => TextStyle(
           fontFamily: _pixelFontFamily,
           fontFamilyFallback: fontFamilyFallback,
-          fontSize: 9,
-          letterSpacing: 0.5,
+          fontSize: 9.5,
+          height: 1.6,
+          letterSpacing: 0.2,
           color: states.contains(WidgetState.selected) ? colorScheme.primary : colorScheme.onSurfaceVariant,
         ),
       ),

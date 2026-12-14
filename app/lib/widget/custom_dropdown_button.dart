@@ -26,6 +26,11 @@ class CustomDropdownButton<T> extends StatelessWidget {
         isExpanded: expanded,
         padding: const EdgeInsets.symmetric(horizontal: 12),
         underline: Container(),
+        iconEnabledColor: Theme.of(context).colorScheme.secondary,
+        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+          fontWeight: FontWeight.w600,
+          color: Theme.of(context).colorScheme.onSurface,
+        ),
         borderRadius: Theme.of(context).inputDecorationTheme.borderRadius,
         items: items,
         onChanged: onChanged == null

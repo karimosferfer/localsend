@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:localsend_app/config/theme.dart';
 
 class CustomListTile extends StatelessWidget {
   final Widget? icon;
@@ -20,21 +19,25 @@ class CustomListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Card(
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.zero,
+        side: BorderSide(color: colorScheme.outline),
       ),
-      color: Theme.of(context).colorScheme.secondaryContainerIfDark,
+      color: colorScheme.surfaceContainerHigh,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(10),
         child: Padding(
           padding: padding,
           child: Row(
             children: [
               if (icon != null) ...[
-                icon!,
+                IconTheme(
+                  data: IconThemeData(color: colorScheme.secondary),
+                  child: icon!,
+                ),
                 const SizedBox(width: 15),
               ],
               Expanded(

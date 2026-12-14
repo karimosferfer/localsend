@@ -14,12 +14,21 @@ class DeviceBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
         color: backgroundColor,
-        borderRadius: BorderRadius.circular(5),
+        borderRadius: BorderRadius.zero,
       ),
-      child: Text(label, style: TextStyle(color: foregroundColor)),
+      child: Text(
+        label,
+        style: TextStyle(
+          color: foregroundColor,
+          fontFamily: 'Pixel',
+          fontSize: 9,
+          height: 1.5,
+          letterSpacing: 0.2,
+        ),
+      ),
     );
   }
 }

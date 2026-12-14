@@ -8,10 +8,28 @@ import 'package:localsend_app/util/ui/dynamic_colors.dart';
 import 'package:refena_flutter/refena_flutter.dart';
 import 'package:yaru/yaru.dart' as yaru;
 
-final _borderRadius = BorderRadius.circular(5);
+/// Retro CRT design: every corner is sharp.
+const _borderRadius = BorderRadius.zero;
 
-/// The Barq app font: covers Arabic (including Algerian Darija), Latin text and digits.
+/// The Barq body font: covers Arabic (including Algerian Darija), Latin text and digits.
 const _barqFontFamily = 'Cairo';
+
+/// Pixel font used for headers, badges and status indicators.
+const _pixelFontFamily = 'Pixel';
+
+/// CRT palette.
+const crtBlack = Color(0xFF12161F);
+const crtPanel = Color(0xFF171D28);
+const crtGreen = Color(0xFF00E676);
+const crtCyan = Color(0xFF00E5FF);
+const crtText = Color(0xFFE6FFF2);
+const crtOutline = Color(0xFF2C3745);
+const crtLightSurface = Color(0xFFEDF3EE);
+const crtLightPanel = Color(0xFFFFFFFF);
+const crtLightText = Color(0xFF0F141A);
+const crtLightGreen = Color(0xFF00794A);
+const crtLightCyan = Color(0xFF00697F);
+const crtLightOutline = Color(0xFFA9B6AE);
 
 /// System CJK font of the current platform.
 ///
@@ -38,59 +56,247 @@ String? _barqCjkFontFamily() {
   return null;
 }
 
+/// Pixel font for headers and labels, with Cairo as fallback so that
+/// non-Latin scripts (Arabic, CJK, ...) stay readable.
+TextTheme _applyFonts(TextTheme base) {
+  final cjkFontFamily = _barqCjkFontFamily();
+  final bodyFallback = cjkFontFamily == null ? null : [cjkFontFamily];
+  final body = base.apply(fontFamily: _barqFontFamily, fontFamilyFallback: bodyFallback);
+  final pixelFallback = <String>[_barqFontFamily, ?cjkFontFamily];
+
+  TextStyle? pixel(TextStyle? style, double size) {
+    return style?.copyWith(
+      fontFamily: _pixelFontFamily,
+      fontFamilyFallback: pixelFallback,
+      fontSize: size,
+      height: 1.5,
+      letterSpacing: 0.5,
+      fontWeight: FontWeight.w400,
+    );
+  }
+
+  return body.copyWith(
+    displayLarge: pixel(body.displayLarge, 34),
+    displayMedium: pixel(body.displayMedium, 27),
+    displaySmall: pixel(body.displaySmall, 22),
+    headlineLarge: pixel(body.headlineLarge, 24),
+    headlineMedium: pixel(body.headlineMedium, 21),
+    headlineSmall: pixel(body.headlineSmall, 17),
+    titleLarge: pixel(body.titleLarge, 15),
+    titleMedium: pixel(body.titleMedium, 12),
+    labelLarge: pixel(body.labelLarge, 10),
+    labelMedium: pixel(body.labelMedium, 9),
+    bodyLarge: body.bodyLarge?.copyWith(fontSize: 16, height: 1.4, letterSpacing: 0),
+    bodyMedium: body.bodyMedium?.copyWith(fontSize: 14, height: 1.4, letterSpacing: 0),
+    bodySmall: body.bodySmall?.copyWith(fontSize: 12, height: 1.4, letterSpacing: 0),
+  );
+}
+
 ThemeData getTheme(ColorMode colorMode, Color customColor, Brightness brightness, DynamicColors? dynamicColors) {
   if (colorMode == ColorMode.yaru) {
     return _getYaruTheme(brightness);
   }
 
   final colorScheme = _determineColorScheme(colorMode, customColor, brightness, dynamicColors);
-
-  final lightInputBorder = OutlineInputBorder(
-    borderSide: BorderSide(color: colorScheme.secondaryContainer),
-    borderRadius: _borderRadius,
-  );
-
-  final darkInputBorder = OutlineInputBorder(
-    borderSide: BorderSide(color: colorScheme.secondaryContainer),
-    borderRadius: _borderRadius,
-  );
-
-  // Cairo is the app font on every platform. CJK locales keep their platform
-  // font as a fallback because Cairo has no CJK glyphs.
   final cjkFontFamily = _barqCjkFontFamily();
   final fontFamilyFallback = cjkFontFamily == null ? null : [cjkFontFamily];
+  final isDark = colorScheme.brightness == Brightness.dark;
+  final panel = isDark ? crtPanel : crtLightPanel;
 
-  return ThemeData(
+  final buttonShape = RoundedRectangleBorder(
+    borderRadius: _borderRadius,
+    side: BorderSide(color: colorScheme.primary, width: 2),
+  );
+
+  final inputBorder = OutlineInputBorder(
+    borderRadius: _borderRadius,
+    borderSide: BorderSide(color: colorScheme.outline),
+  );
+  final focusedInputBorder = OutlineInputBorder(
+    borderRadius: _borderRadius,
+    borderSide: BorderSide(color: colorScheme.primary, width: 2),
+  );
+
+  final base = ThemeData(
     colorScheme: colorScheme,
     useMaterial3: true,
     // same density on all platforms so desktop matches mobile (defaults to compact on desktop)
     visualDensity: VisualDensity.standard,
-    navigationBarTheme: colorScheme.brightness == Brightness.dark
-        ? NavigationBarThemeData(
-            iconTheme: WidgetStateProperty.all(const IconThemeData(color: Colors.white)),
-          )
-        : null,
+    fontFamily: _barqFontFamily,
+    fontFamilyFallback: fontFamilyFallback,
+  );
+
+  return base.copyWith(
+    textTheme: _applyFonts(base.textTheme),
+    primaryTextTheme: _applyFonts(base.primaryTextTheme),
+    scaffoldBackgroundColor: colorScheme.surface,
+    appBarTheme: AppBarTheme(
+      backgroundColor: colorScheme.surface,
+      foregroundColor: colorScheme.primary,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      centerTitle: false,
+      shape: Border(bottom: BorderSide(color: colorScheme.outline, width: 1)),
+    ),
+    cardTheme: CardThemeData(
+      color: panel,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: _borderRadius,
+        side: BorderSide(color: colorScheme.outline),
+      ),
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: panel,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: _borderRadius,
+        side: BorderSide(color: colorScheme.primary, width: 2),
+      ),
+      titleTextStyle: TextStyle(
+        fontFamily: _pixelFontFamily,
+        fontFamilyFallback: fontFamilyFallback,
+        fontSize: 13,
+        letterSpacing: 0.5,
+        color: colorScheme.primary,
+      ),
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: panel,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: _borderRadius,
+        side: BorderSide(color: colorScheme.primary),
+      ),
+    ),
+    snackBarTheme: SnackBarThemeData(
+      backgroundColor: panel,
+      contentTextStyle: TextStyle(color: colorScheme.onSurface, fontFamily: _barqFontFamily, fontFamilyFallback: fontFamilyFallback),
+      shape: RoundedRectangleBorder(
+        borderRadius: _borderRadius,
+        side: BorderSide(color: colorScheme.primary),
+      ),
+      behavior: SnackBarBehavior.floating,
+    ),
+    dividerTheme: DividerThemeData(color: colorScheme.outline, thickness: 1, space: 1),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: colorScheme.secondaryContainer,
-      border: colorScheme.brightness == Brightness.light ? lightInputBorder : darkInputBorder,
-      focusedBorder: colorScheme.brightness == Brightness.light ? lightInputBorder : darkInputBorder,
-      enabledBorder: colorScheme.brightness == Brightness.light ? lightInputBorder : darkInputBorder,
-      contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 10),
+      fillColor: panel,
+      border: inputBorder,
+      focusedBorder: focusedInputBorder,
+      enabledBorder: inputBorder,
+      contentPadding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        foregroundColor: colorScheme.brightness == Brightness.dark ? Colors.white : null,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      style: ButtonStyle(
+        backgroundColor: WidgetStatePropertyAll(colorScheme.primary),
+        foregroundColor: WidgetStatePropertyAll(colorScheme.onPrimary),
+        overlayColor: WidgetStatePropertyAll(colorScheme.onPrimary.withValues(alpha: 0.2)),
+        elevation: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.pressed) ? 0 : 3),
+        shadowColor: WidgetStatePropertyAll(colorScheme.primary.withValues(alpha: 0.5)),
+        shape: WidgetStatePropertyAll(buttonShape),
+        padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 16, vertical: 10)),
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: ButtonStyle(
+        foregroundColor: WidgetStatePropertyAll(colorScheme.primary),
+        overlayColor: WidgetStatePropertyAll(colorScheme.primary.withValues(alpha: 0.16)),
+        side: WidgetStatePropertyAll(BorderSide(color: colorScheme.primary, width: 2)),
+        shape: const WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: _borderRadius)),
+        padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 16, vertical: 10)),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      style: ButtonStyle(
+        foregroundColor: WidgetStatePropertyAll(colorScheme.primary),
+        overlayColor: WidgetStatePropertyAll(colorScheme.primary.withValues(alpha: 0.16)),
+        shape: const WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: _borderRadius)),
+        padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 16, vertical: 8)),
       ),
     ),
-    fontFamily: _barqFontFamily,
-    fontFamilyFallback: fontFamilyFallback,
+    iconButtonTheme: IconButtonThemeData(
+      style: ButtonStyle(
+        foregroundColor: WidgetStatePropertyAll(colorScheme.primary),
+        overlayColor: WidgetStatePropertyAll(colorScheme.primary.withValues(alpha: 0.16)),
+        shape: const WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: _borderRadius)),
+      ),
+    ),
+    checkboxTheme: CheckboxThemeData(
+      shape: const RoundedRectangleBorder(borderRadius: _borderRadius),
+      side: BorderSide(color: colorScheme.outline, width: 2),
+      fillColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? colorScheme.primary : Colors.transparent),
+      checkColor: WidgetStatePropertyAll(colorScheme.onPrimary),
+    ),
+    switchTheme: SwitchThemeData(
+      thumbColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? colorScheme.onPrimary : colorScheme.outline),
+      trackColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected) ? colorScheme.primary : colorScheme.outline.withValues(alpha: 0.3),
+      ),
+      trackOutlineColor: WidgetStatePropertyAll(colorScheme.outline),
+    ),
+    sliderTheme: SliderThemeData(
+      activeTrackColor: colorScheme.primary,
+      inactiveTrackColor: colorScheme.outline,
+      thumbColor: colorScheme.primary,
+      overlayColor: colorScheme.primary.withValues(alpha: 0.16),
+    ),
+    progressIndicatorTheme: ProgressIndicatorThemeData(
+      color: colorScheme.primary,
+      linearTrackColor: colorScheme.outline,
+      circularTrackColor: colorScheme.outline,
+    ),
+    chipTheme: ChipThemeData(
+      backgroundColor: panel,
+      selectedColor: colorScheme.primary.withValues(alpha: 0.2),
+      side: BorderSide(color: colorScheme.outline),
+      shape: const RoundedRectangleBorder(borderRadius: _borderRadius),
+    ),
+    tooltipTheme: TooltipThemeData(
+      decoration: BoxDecoration(
+        color: panel,
+        border: Border.all(color: colorScheme.primary),
+      ),
+      textStyle: TextStyle(color: colorScheme.onSurface, fontFamily: _barqFontFamily, fontFamilyFallback: fontFamilyFallback),
+    ),
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: panel,
+      surfaceTintColor: Colors.transparent,
+      indicatorColor: colorScheme.primary.withValues(alpha: 0.18),
+      iconTheme: WidgetStateProperty.resolveWith(
+        (states) => IconThemeData(color: states.contains(WidgetState.selected) ? colorScheme.primary : colorScheme.onSurfaceVariant),
+      ),
+      labelTextStyle: WidgetStateProperty.resolveWith(
+        (states) => TextStyle(
+          fontFamily: _pixelFontFamily,
+          fontFamilyFallback: fontFamilyFallback,
+          fontSize: 9,
+          letterSpacing: 0.5,
+          color: states.contains(WidgetState.selected) ? colorScheme.primary : colorScheme.onSurfaceVariant,
+        ),
+      ),
+    ),
+    listTileTheme: ListTileThemeData(
+      iconColor: colorScheme.primary,
+      textColor: colorScheme.onSurface,
+      shape: const RoundedRectangleBorder(borderRadius: _borderRadius),
+    ),
+    scrollbarTheme: ScrollbarThemeData(
+      thumbColor: WidgetStatePropertyAll(colorScheme.primary.withValues(alpha: 0.5)),
+      radius: Radius.zero,
+    ),
+    popupMenuTheme: PopupMenuThemeData(
+      color: panel,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: _borderRadius,
+        side: BorderSide(color: colorScheme.outline),
+      ),
+    ),
   );
 }
 
@@ -112,7 +318,7 @@ Future<void> updateSystemOverlayStyleWithBrightness(Brightness brightness) async
       SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
         statusBarIconBrightness: brightness == Brightness.light ? Brightness.dark : Brightness.light,
-        systemNavigationBarColor: edgeToEdge ? Colors.transparent : (darkMode ? Colors.black : Colors.white),
+        systemNavigationBarColor: edgeToEdge ? Colors.transparent : (darkMode ? crtBlack : crtLightSurface),
         systemNavigationBarContrastEnforced: false,
         systemNavigationBarIconBrightness: darkMode ? Brightness.light : Brightness.dark,
       ),
@@ -136,7 +342,7 @@ extension ThemeDataExt on ThemeData {
 
 extension ColorSchemeExt on ColorScheme {
   Color get warning {
-    return Colors.orange;
+    return brightness == Brightness.dark ? const Color(0xFFFFC400) : const Color(0xFF9A6B00);
   }
 
   Color? get secondaryContainerIfDark {
@@ -152,113 +358,120 @@ extension InputDecorationThemeExt on InputDecorationThemeData {
   BorderRadius get borderRadius => _borderRadius;
 }
 
-// Brand colors of "Barq".
-const _barqEmeraldLight = Color(0xFF00A854);
-const _barqEmeraldDark = Color(0xFF00E676);
-const _barqSurfaceLight = Color(0xFFFFFFFF);
-const _barqSurfaceDark = Color(0xFF0A0A0A);
-const _barqSurfaceOled = Color(0xFF000000);
-const _barqOnSurfaceLight = Color(0xFF0F1412);
-const _barqOnSurfaceDark = Color(0xFFF2F7F4);
-
-/// Barq light theme: white background, dark text, emerald accent.
-ColorScheme get _barqLightColorScheme {
-  return ColorScheme.fromSeed(
-    seedColor: _barqEmeraldLight,
-    brightness: Brightness.light,
-  ).copyWith(
-    primary: _barqEmeraldLight,
-    onPrimary: Colors.white,
-    primaryContainer: const Color(0xFFB7F2D3),
-    onPrimaryContainer: const Color(0xFF00281A),
-    surface: _barqSurfaceLight,
-    onSurface: _barqOnSurfaceLight,
+/// Retro CRT, dark: charcoal screen with neon green and cyan phosphor.
+ColorScheme get _crtDarkColorScheme {
+  return ColorScheme.fromSeed(seedColor: crtGreen, brightness: Brightness.dark).copyWith(
+    primary: crtGreen,
+    onPrimary: const Color(0xFF00160B),
+    primaryContainer: const Color(0xFF06331F),
+    onPrimaryContainer: crtGreen,
+    secondary: crtCyan,
+    onSecondary: const Color(0xFF001B24),
+    secondaryContainer: crtPanel,
+    onSecondaryContainer: crtCyan,
+    tertiary: crtCyan,
+    onTertiary: const Color(0xFF001B24),
+    surface: crtBlack,
+    onSurface: crtText,
+    onSurfaceVariant: const Color(0xFF9FB3A8),
+    surfaceContainerHigh: crtPanel,
+    surfaceContainerHighest: crtPanel,
+    outline: crtOutline,
+    outlineVariant: crtOutline,
+    error: const Color(0xFFFF5252),
   );
 }
 
-/// Barq dark theme: near-black surface, high-contrast emerald accent.
-ColorScheme get _barqDarkColorScheme {
-  return ColorScheme.fromSeed(
-    seedColor: _barqEmeraldDark,
-    brightness: Brightness.dark,
-  ).copyWith(
-    primary: _barqEmeraldDark,
-    onPrimary: const Color(0xFF00281A),
-    primaryContainer: const Color(0xFF00522F),
-    onPrimaryContainer: const Color(0xFFB7F2D3),
-    surface: _barqSurfaceDark,
-    onSurface: _barqOnSurfaceDark,
+/// Light variant of the CRT design: paper-white screen, deep green ink.
+ColorScheme get _crtLightColorScheme {
+  return ColorScheme.fromSeed(seedColor: crtLightGreen, brightness: Brightness.light).copyWith(
+    primary: crtLightGreen,
+    onPrimary: Colors.white,
+    primaryContainer: const Color(0xFFB7F2D3),
+    onPrimaryContainer: const Color(0xFF00281A),
+    secondary: crtLightCyan,
+    onSecondary: Colors.white,
+    secondaryContainer: const Color(0xFFD7F1F7),
+    onSecondaryContainer: const Color(0xFF00232B),
+    surface: crtLightSurface,
+    onSurface: crtLightText,
+    surfaceContainerHigh: crtLightPanel,
+    surfaceContainerHighest: crtLightPanel,
+    outline: crtLightOutline,
+    outlineVariant: crtLightOutline,
   );
 }
 
 ColorScheme _determineColorScheme(ColorMode mode, Color customColor, Brightness brightness, DynamicColors? dynamicColors) {
-  final barqColorScheme = brightness == Brightness.light ? _barqLightColorScheme : _barqDarkColorScheme;
+  final crtColorScheme = brightness == Brightness.light ? _crtLightColorScheme : _crtDarkColorScheme;
 
   final colorScheme = switch (mode) {
     ColorMode.system => brightness == Brightness.light ? dynamicColors?.light : dynamicColors?.dark,
-    ColorMode.localsend => barqColorScheme,
-    ColorMode.oled => _barqDarkColorScheme.copyWith(
-      surface: _barqSurfaceOled,
+    ColorMode.localsend => crtColorScheme,
+    ColorMode.oled => _crtDarkColorScheme.copyWith(
+      surface: Colors.black,
+      surfaceContainerHigh: const Color(0xFF0B0F16),
+      surfaceContainerHighest: const Color(0xFF0B0F16),
     ),
     ColorMode.yaru => throw 'Should reach here',
-    ColorMode.custom => ColorScheme.fromSeed(
-      seedColor: customColor,
-      brightness: brightness,
-    ).copyWith(
-      surface: brightness == Brightness.light ? _barqSurfaceLight : _barqSurfaceDark,
-      onSurface: brightness == Brightness.light ? _barqOnSurfaceLight : _barqOnSurfaceDark,
-    ),
+    ColorMode.custom =>
+      ColorScheme.fromSeed(
+        seedColor: customColor,
+        brightness: brightness,
+      ).copyWith(
+        surface: brightness == Brightness.light ? crtLightSurface : crtBlack,
+        onSurface: brightness == Brightness.light ? crtLightText : crtText,
+        outline: brightness == Brightness.light ? crtLightOutline : crtOutline,
+        outlineVariant: brightness == Brightness.light ? crtLightOutline : crtOutline,
+        secondary: brightness == Brightness.light ? crtLightCyan : crtCyan,
+      ),
   };
 
-  return colorScheme ?? barqColorScheme;
+  return colorScheme ?? crtColorScheme;
 }
 
 ThemeData _getYaruTheme(Brightness brightness) {
   final baseTheme = brightness == Brightness.light ? yaru.yaruLight : yaru.yaruDark;
   final colorScheme = baseTheme.colorScheme;
-  final cjkFontFamily = _barqCjkFontFamily();
-  final fontFamilyFallback = cjkFontFamily == null ? null : [cjkFontFamily];
 
-  final lightInputBorder = OutlineInputBorder(
-    borderSide: BorderSide(color: colorScheme.secondaryContainer),
+  final inputBorder = OutlineInputBorder(
     borderRadius: _borderRadius,
+    borderSide: BorderSide(color: colorScheme.outline),
   );
-
-  final darkInputBorder = OutlineInputBorder(
-    borderSide: BorderSide(color: colorScheme.secondaryContainer),
-    borderRadius: _borderRadius,
-  );
-
-  InputDecorationThemeData;
 
   return baseTheme.copyWith(
-    textTheme: baseTheme.textTheme.apply(fontFamily: _barqFontFamily, fontFamilyFallback: fontFamilyFallback),
-    primaryTextTheme: baseTheme.primaryTextTheme.apply(fontFamily: _barqFontFamily, fontFamilyFallback: fontFamilyFallback),
+    textTheme: _applyFonts(baseTheme.textTheme),
+    primaryTextTheme: _applyFonts(baseTheme.primaryTextTheme),
     // same density on all platforms so desktop matches mobile (defaults to compact on desktop)
     visualDensity: VisualDensity.standard,
-    navigationBarTheme: colorScheme.brightness == Brightness.dark
-        ? NavigationBarThemeData(
-            iconTheme: WidgetStateProperty.all(const IconThemeData(color: Colors.white)),
-          )
-        : null,
+    navigationBarTheme: NavigationBarThemeData(
+      iconTheme: WidgetStateProperty.resolveWith(
+        (states) => IconThemeData(color: states.contains(WidgetState.selected) ? colorScheme.primary : colorScheme.onSurfaceVariant),
+      ),
+    ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: colorScheme.secondaryContainer,
-      border: colorScheme.brightness == Brightness.light ? lightInputBorder : darkInputBorder,
-      focusedBorder: colorScheme.brightness == Brightness.light ? lightInputBorder : darkInputBorder,
-      enabledBorder: colorScheme.brightness == Brightness.light ? lightInputBorder : darkInputBorder,
-      contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 10),
+      fillColor: colorScheme.surfaceContainerHigh,
+      border: inputBorder,
+      focusedBorder: inputBorder,
+      enabledBorder: inputBorder,
+      contentPadding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        foregroundColor: colorScheme.brightness == Brightness.dark ? Colors.white : null,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      style: ButtonStyle(
+        foregroundColor: WidgetStatePropertyAll(colorScheme.onPrimary),
+        overlayColor: WidgetStatePropertyAll(colorScheme.onPrimary.withValues(alpha: 0.2)),
+        elevation: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.pressed) ? 0 : 3),
+        shape: const WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: _borderRadius)),
+        padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 16, vertical: 10)),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      style: ButtonStyle(
+        shape: const WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: _borderRadius)),
+        padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 16, vertical: 8)),
       ),
     ),
+    dividerTheme: DividerThemeData(color: colorScheme.outline, thickness: 1, space: 1),
   );
 }

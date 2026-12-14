@@ -113,6 +113,9 @@ flutter:
     - assets/CHANGELOG.md
 
   fonts:
+    - family: Pixel
+      fonts:
+        - asset: assets/fonts/PressStart2P-Regular.ttf
     - family: Cairo
       fonts:
         - asset: assets/fonts/Cairo-Regular.ttf

@@ -83,6 +83,88 @@
             margin: 0 auto;
         }
     </style>
+    <!-- Retro CRT theme -->
+    <style>
+        :root {
+            color-scheme: dark;
+        }
+
+        body {
+            background: #12161F;
+            color: #E6FFF2;
+            font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+            padding-bottom: 2em;
+        }
+
+        h1 {
+            margin: 0;
+            padding: 1em 0.5em 0.8em;
+            font-size: 1.1rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: #00E676;
+            border-bottom: 2px solid #00E676;
+            text-shadow: 0 0 12px rgba(0, 230, 118, 0.55);
+        }
+
+        #status-text {
+            margin: 1.2em 0;
+            font-size: 0.8rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #00E5FF;
+        }
+
+        .file-item {
+            background: #171D28;
+            border: 2px solid #00E676;
+            border-radius: 0;
+            box-shadow: 4px 4px 0 #00E5FF;
+            color: #E6FFF2;
+        }
+
+        .file-item:hover,
+        .file-item:active {
+            background: #00E676;
+            border-color: #00E5FF;
+            box-shadow: 1px 1px 0 #00E5FF;
+            color: #00160B;
+        }
+
+        .file-item:hover .file-size-cell,
+        .file-item:hover .file-index-cell {
+            color: #00351D;
+        }
+
+        .file-size-cell,
+        .file-index-cell {
+            color: #00E5FF;
+            letter-spacing: 0.1em;
+        }
+
+        #single-file .file-item {
+            display: block;
+            text-align: center;
+            padding: 1.4em 1em;
+            font-size: 1.05rem;
+            letter-spacing: 0.06em;
+        }
+
+        #single-file .file-index-cell,
+        #single-file .file-name-cell,
+        #single-file .file-size-cell {
+            display: block;
+            width: auto;
+            padding: 0.2em 0;
+        }
+
+        noscript {
+            display: block;
+            margin: 1em;
+            padding: 1em;
+            border: 2px solid #FF5252;
+        }
+    </style>
 </head>
 <body>
 <noscript>

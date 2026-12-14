@@ -5,6 +5,7 @@ import 'package:localsend_app/gen/strings.g.dart';
 import 'package:localsend_app/model/send_mode.dart';
 import 'package:localsend_app/pages/device_details_page.dart';
 import 'package:localsend_app/pages/selected_files_page.dart';
+import 'package:localsend_app/pages/share_app_page.dart';
 import 'package:localsend_app/pages/tabs/send_tab_vm.dart';
 import 'package:localsend_app/pages/troubleshoot_page.dart';
 import 'package:localsend_app/provider/animation_provider.dart';
@@ -17,6 +18,7 @@ import 'package:localsend_app/provider/settings_provider.dart';
 import 'package:localsend_app/util/favorites.dart';
 import 'package:localsend_app/util/native/file_picker.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
+import 'package:localsend_app/util/share_app_text.dart';
 import 'package:localsend_app/widget/big_button.dart';
 import 'package:localsend_app/widget/custom_icon_button.dart';
 import 'package:localsend_app/widget/dialogs/add_file_dialog.dart';
@@ -194,6 +196,14 @@ class SendTab extends StatelessWidget {
                     child: const Icon(Icons.favorite),
                   ),
                 ),
+                if (checkPlatform([TargetPlatform.android]))
+                  Tooltip(
+                    message: ShareAppText.title,
+                    child: CustomIconButton(
+                      onPressed: () async => await context.push(() => const ShareAppPage()),
+                      child: const Icon(Icons.android),
+                    ),
+                  ),
                 _SendModeButton(
                   onSelect: (mode) async => vm.onTapSendMode(context, mode),
                 ),
